@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Craftark — YHWH TRUERISE website
 
-## Getting Started
+Marketing site for YHWH TRUERISE, a flooring installation and remodeling company serving New Jersey, New York, and Pennsylvania. Built from the Craftark Figma design.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
+- Tailwind CSS 4 (design tokens in `src/app/globals.css`)
+- GSAP (ScrollTrigger, SplitText) and Lenis for animation and smooth scrolling
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Do not run `npm run build` while the dev server is running in the same folder; it can leave the dev server serving stale CSS. Stop it first.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+| Path | What it holds |
+| --- | --- |
+| `src/app/` | Routes: home, `/services`, `/services/[slug]` (11 service pages), `/supply-install`, `/commercial`, `/process`, `/about`, sitemap, robots |
+| `src/components/home/` | Home page sections |
+| `src/components/service/` | Service detail page sections |
+| `src/components/motion/` | Animations, preloader, cursor, smooth scrolling |
+| `src/lib/site.ts` | Contact details, navigation, site URL |
+| `src/lib/services.ts` | Service catalog (cards) |
+| `src/lib/service-pages.ts` | Content of each service detail page |
+| `public/img/` | Optimized WebP photos |
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace placeholder contact details in `src/lib/site.ts` (phone, email).
+- Replace placeholder reviews, project videos, and the featured commercial project.
+- Add answers for FAQ questions that have none (marked in the code).
+- Connect the estimate form (`src/components/home/EstimateRequest.tsx`) to an email service or backend; it is visual only.
+- Set `NEXT_PUBLIC_SITE_URL` to the production domain.

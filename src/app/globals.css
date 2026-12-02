@@ -1,26 +1,253 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Design tokens taken from the Craftark / YHWH TRUERISE Figma file */
+@theme {
+  --color-ink: #263028; /* darkest green, primary text + dark sections */
+  --color-forest: #314737; /* forest green, eyebrows + dark cards */
+  --color-forest-2: #303d33; /* table header / image fallback */
+  --color-sage: #a8c686; /* accent */
+  --color-stone: #d4d7c4; /* alternate section background */
+  --color-cream: #e6eadc; /* page background */
+  --color-line: #d9ddcb; /* hairlines on light backgrounds */
+  --color-line-dark: #415244; /* hairlines on dark backgrounds */
+  --color-muted: #4b5a4f; /* body copy on light backgrounds */
+  --color-muted-dark: #a9b09b; /* body copy on dark backgrounds */
+  --color-khaki: #b8bca7; /* eyebrows / small print on dark backgrounds */
+  --color-text: #191919; /* card titles */
+  --color-gray: #545e55; /* card copy */
+  --color-placeholder: #d6dbc9; /* empty media slots */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
+/* 1208px content column; at 1440px wide this leaves the 116px gutters used in Figma */
+@utility wrap {
+  width: 100%;
+  max-width: 1256px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@utility h-section {
+  font-size: clamp(40px, 4.4vw, 62px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.026em;
+}
+
+@utility h-section-sm {
+  font-size: clamp(36px, 3.9vw, 56px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Motion (3D card entrances, skewed marquee, clipped sections) must never cause sideways scrolling */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* Choreography lives in components/motion/*.tsx (GSAP). CSS here only */
+/* holds pre-JS states, the intro/curtain, hover polish, and fallbacks. */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero pieces stay hidden until GSAP has applied its start states (html.js is set inline before paint).
+   A delayed animation reveals them anyway if the script never runs. */
+html.js:not(.anim-ready) :is([data-hero-title], [data-hero-fade], [data-nav-in], [data-hero-rule]) {
+  visibility: hidden;
+  animation: js-failsafe 0s 4s forwards;
+}
+html.js:not(.anim-ready) [data-hero-media] {
+  clip-path: inset(14% 10% 14% 10% round 32px);
+  animation: js-failsafe-clip 0s 4s forwards;
+}
+@keyframes js-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes js-failsafe-clip {
+  to {
+    clip-path: none;
+  }
+}
+
+/* First-visit intro */
+.preloader {
+  display: none;
+}
+html.is-loading {
+  overflow: hidden;
+}
+html.is-loading .preloader {
+  display: flex;
+  animation: preloader-failsafe 0.5s 7s forwards;
+}
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Route curtain: covers the new page, then lifts away */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--color-ink);
+  animation: curtain-lift 1s var(--ease-in-out) 0.05s both;
+}
+.curtain img {
+  animation: curtain-logo 1s var(--ease-in-out) both;
+}
+@keyframes curtain-lift {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes curtain-logo {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+/* No curtain on the initial page load; it is enabled after the first client-side navigation */
+html.is-loading .curtain,
+html.no-curtain .curtain {
+  display: none;
+}
+
+/* Reading progress bar */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Cards: lift and slow photo zoom on hover (GSAP adds the 3D tilt) */
+.hover-card {
+  transition:
+    translate 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+  will-change: transform;
+}
+.hover-card:hover {
+  translate: 0 -8px;
+  box-shadow: 0 30px 60px -28px rgba(38, 48, 40, 0.45);
+}
+.hover-card img {
+  transition: scale 1.2s var(--ease-out);
+}
+.hover-card:hover img {
+  scale: 1.08;
+}
+
+/* Buttons: a soft light sweep on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  translate: -120% 0;
+  transition: translate 0.8s var(--ease-out);
+}
+.btn-sheen:hover::before {
+  translate: 120% 0;
+}
+
+/* Custom cursor ring blends with whatever is under it */
+.cursor-ring {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .curtain,
+  .preloader {
+    display: none !important;
+  }
+  .hover-card:hover,
+  .hover-card:hover img {
+    translate: none;
+    scale: none;
+  }
 }
