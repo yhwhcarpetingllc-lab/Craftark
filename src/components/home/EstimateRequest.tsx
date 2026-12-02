@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { MAX_FILES, MAX_TOTAL_BYTES } from "@/lib/estimate";
 import { services } from "@/lib/services";
 import { contact } from "@/lib/site";
 import { ArrowButton, CheckItem, Eyebrow } from "../ui";
@@ -46,14 +47,68 @@ function Field({ id, text, children, className = "" }: { id: string; text: strin
   );
 }
 
-export function EstimateRequest() {
-  const [sent, setSent] = useState(false);
-
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    // Visual only for now: the form is not connected to any email or backend yet.
-    e.preventDefault();
-    setSent(true);
+/** Phone photos run 3–12 MB; re-encode them to a ~2000px JPEG so a handful fit in one request. */
+async function shrinkImage(file: File): Promise<File> {
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type)) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.82));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+  } catch {
+    return file; // the browser can't decode it (e.g. HEIC outside Safari): send the original
   }
+}
+
+const errorText: Record<string, string> = {
+  too_many_files: `Please attach up to ${MAX_FILES} files.`,
+  files_too_large: "Those files are too large to send together. Try fewer photos, or email them to us.",
+  file_type: "Photos (JPG, PNG, HEIC) and PDF plans only, please.",
+  missing_fields: "Please add your name, phone, and a valid email.",
+};
+
+export function EstimateRequest() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const [fileCount, setFileCount] = useState(0);
+
+  function showError(code: string) {
+    setError(errorText[code] ?? "We couldn’t send your request just now. Please try again, or call us.");
+    setStatus("error");
+  }
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const body = new FormData(form);
+    const picked = body.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
+    if (picked.length > MAX_FILES) return showError("too_many_files");
+
+    setStatus("sending");
+    const files = await Promise.all(picked.map(shrinkImage));
+    if (files.reduce((sum, f) => sum + f.size, 0) > MAX_TOTAL_BYTES) return showError("files_too_large");
+    body.delete("files");
+    files.forEach((f) => body.append("files", f, f.name));
+    body.set("page", window.location.pathname);
+
+    try {
+      const res = await fetch("/api/estimate", { method: "POST", body });
+      const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!result?.ok) return showError(result?.error ?? "upstream");
+      setStatus("sent");
+    } catch {
+      showError("network");
+    }
+  }
+
+  const sending = status === "sending";
 
   return (
     <section id="estimate" className="scroll-mt-6 pt-18 lg:pt-[102px] pb-18 lg:pb-[103px]">
@@ -84,7 +139,7 @@ export function EstimateRequest() {
         </div>
 
         <div className="rounded-[4px] bg-white p-5 sm:p-10">
-          {sent ? (
+          {status === "sent" ? (
             <div role="status" className="grid min-h-[400px] place-content-center text-center">
               <p className="text-[28px] leading-[1.1] font-bold tracking-[-0.5px]">Thanks, we got your request.</p>
               <p className="mx-auto mt-3 max-w-[360px] text-[16px] leading-[25px] text-muted">
@@ -92,7 +147,12 @@ export function EstimateRequest() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <form onSubmit={handleSubmit} aria-busy={sending} className="flex flex-col gap-6">
+              {/* Honeypot: invisible to people, filled in by spam bots */}
+              <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+              </div>
               <ChipGroup name="role" legend="I am a" options={roles} />
               <ChipGroup name="need" legend="I need" options={needs} />
 
@@ -149,8 +209,15 @@ export function EstimateRequest() {
                     type="file"
                     multiple
                     accept="image/*,.pdf"
+                    aria-describedby="files-hint"
+                    onChange={(e) => setFileCount(e.currentTarget.files?.length ?? 0)}
                     className="block w-full text-[13px] text-muted file:mr-3 file:rounded-[3px] file:border-0 file:bg-cream file:px-3 file:py-2 file:font-semibold file:text-ink"
                   />
+                  <p id="files-hint" className={`mt-1.5 text-[13px] leading-[19px] ${fileCount > MAX_FILES ? "text-[#b3261e]" : "text-muted"}`}>
+                    {fileCount > MAX_FILES
+                      ? `${fileCount} files selected. Please choose up to ${MAX_FILES}.`
+                      : `Up to ${MAX_FILES} files. Photos are resized automatically before sending.`}
+                  </p>
                 </Field>
                 <Field id="name" text="Name">
                   <input id="name" name="name" autoComplete="name" required className={field} />
@@ -163,9 +230,20 @@ export function EstimateRequest() {
                 </Field>
               </div>
 
+              {status === "error" && (
+                <p role="alert" className="rounded-[3px] border border-[#e8b4ae] bg-[#fbeeec] px-4 py-3 text-[15px] leading-[22px] text-[#8c1d18]">
+                  {error}{" "}
+                  <a href={contact.phoneHref} className="font-semibold underline">
+                    Call {contact.phone}
+                  </a>
+                </p>
+              )}
+
               <div className="flex flex-col-reverse gap-4 pt-[18px] sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[14px] leading-[22px] text-muted">We use your details only to prepare your estimate.</p>
-                <ArrowButton type="submit">Send My Request</ArrowButton>
+                <ArrowButton type="submit" disabled={sending}>
+                  {sending ? "Sending…" : "Send My Request"}
+                </ArrowButton>
               </div>
             </form>
           )}

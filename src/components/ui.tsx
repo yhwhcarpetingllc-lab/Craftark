@@ -26,7 +26,7 @@ type ArrowButtonProps = {
    */
   emphasis?: "lead" | "plain";
   className?: string;
-} & ({ href: string; type?: never } | { href?: never; type: "submit" | "button" });
+} & ({ href: string; type?: never } | { href?: never; type: "submit" | "button"; disabled?: boolean });
 
 const leadGlow: Partial<Record<ButtonVariant, string>> = {
   sage: "max-sm:shadow-[0_18px_40px_-18px_rgba(168,198,134,0.8)]",
@@ -49,7 +49,7 @@ export function ArrowButton({ children, variant = "dark", size = "md", emphasis,
         ? `btn-lead min-h-[56px] gap-4 py-2 pl-5 pr-2 text-[16px] leading-[1.25] max-sm:w-full sm:min-h-[50px] sm:text-[15px] ${leadGlow[variant] ?? ""}`
         : "min-h-[46px] gap-4 py-1.5 pl-5 pr-1.5 text-[15px] leading-[1.25] sm:min-h-[50px] sm:py-2 sm:pr-2";
   // On phones a label may wrap; lead buttons span the column (easy to hit, never overflow a card).
-  const classes = `btn-sheen group inline-flex shrink-0 items-center justify-between text-left sm:whitespace-nowrap rounded-[4px] font-semibold transition-[background-color,color,scale] active:scale-[0.97] ${sizing} ${s.button} ${
+  const classes = `btn-sheen group inline-flex shrink-0 items-center justify-between text-left sm:whitespace-nowrap rounded-[4px] font-semibold transition-[background-color,color,scale] active:scale-[0.97] disabled:cursor-wait disabled:opacity-75 ${sizing} ${s.button} ${
     quiet ? "max-sm:border max-sm:border-ink max-sm:bg-transparent max-sm:text-ink" : ""
   } ${className}`;
   const arrow = (
@@ -72,7 +72,7 @@ export function ArrowButton({ children, variant = "dark", size = "md", emphasis,
     );
   }
   return (
-    <button type={rest.type} className={classes}>
+    <button type={rest.type} disabled={rest.disabled} className={classes}>
       <span>{children}</span>
       {arrow}
     </button>
