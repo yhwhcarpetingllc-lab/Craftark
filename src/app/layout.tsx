@@ -37,6 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#263028",
+  // Lets the mobile CTA bar pad itself clear of the iPhone home indicator (env(safe-area-inset-bottom))
+  viewportFit: "cover",
 };
 
 // Structured data so search engines understand the business and its service area.

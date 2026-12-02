@@ -32,7 +32,7 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-6 bg-stone py-[88px]">
+    <section id="faq" className="scroll-mt-6 bg-stone py-16 lg:py-[88px]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_682px] lg:gap-10">
         <div className="pt-1">
           <Eyebrow>FAQ</Eyebrow>

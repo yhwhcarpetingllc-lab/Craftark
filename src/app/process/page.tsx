@@ -71,7 +71,7 @@ export default function ProcessPage() {
           ]}
         />
 
-        <section className="pt-[120px] pb-[120px]" aria-label="The five steps">
+        <section className="pt-18 lg:pt-[120px] pb-18 lg:pb-[120px]" aria-label="The five steps">
           <ol className="wrap">
             {steps.map((s, i) => {
               const imageFirst = i % 2 === 0;
@@ -79,8 +79,8 @@ export default function ProcessPage() {
                 <li
                   key={s.title}
                   id={s.title.toLowerCase()}
-                  className={`grid scroll-mt-6 items-center gap-10 lg:grid-cols-2 lg:gap-[72px] ${
-                    i > 0 ? "mt-16 border-t border-muted-dark pt-16" : ""
+                  className={`grid scroll-mt-6 items-center gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-[72px] ${
+                    i > 0 ? "mt-12 border-t border-muted-dark pt-12 sm:mt-16 sm:pt-16" : ""
                   }`}
                 >
                   <div className={`relative aspect-[568/454] overflow-hidden rounded-[4px] bg-placeholder ${imageFirst ? "" : "lg:order-2"}`}>
@@ -93,10 +93,10 @@ export default function ProcessPage() {
                     />
                   </div>
                   <div>
-                    <p aria-hidden data-step-num className="text-[clamp(80px,8vw,115px)] leading-[0.85] font-bold tracking-[-5.8px] text-[#35523d]">
+                    <p aria-hidden data-step-num className="text-[clamp(64px,8vw,115px)] leading-[0.85] font-bold tracking-[-5.8px] text-[#35523d]">
                       0{i + 1}
                     </p>
-                    <h2 className="mt-2.5 text-[clamp(40px,3.8vw,54px)] leading-[1.04] font-bold tracking-[-1.4px]">
+                    <h2 className="mt-2.5 text-[clamp(34px,3.8vw,54px)] leading-[1.04] font-bold tracking-[-1.4px]">
                       <span className="sr-only">Step {i + 1}: </span>
                       {s.title}
                     </h2>
@@ -115,7 +115,7 @@ export default function ProcessPage() {
           </ol>
         </section>
 
-        <section className="bg-stone pt-[124px] pb-[92px]">
+        <section className="bg-stone pt-18 lg:pt-[124px] pb-16 lg:pb-[92px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="What you can expect"
@@ -127,13 +127,13 @@ export default function ProcessPage() {
                 </ArrowButton>
               }
             />
-            <ul className="mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 lg:mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
               {commitments.map((c) => (
-                <li key={c.title} className="hover-card min-h-[194px] rounded-[4px] bg-forest-2 p-[26px]">
-                  <span className="grid size-[42px] place-items-center rounded-[3px] bg-sage text-ink">
+                <li key={c.title} className="hover-card rounded-[4px] bg-forest-2 p-5 max-sm:flex max-sm:gap-4 sm:min-h-[194px] sm:p-[26px]">
+                  <span className="grid size-[42px] shrink-0 place-items-center rounded-[3px] bg-sage text-ink">
                     <Icon name={c.icon} size={20} />
                   </span>
-                  <h3 className="mt-[18px] text-[19px] leading-[29.5px] font-bold text-white">{c.title}</h3>
+                  <h3 className="text-[19px] leading-[29.5px] font-bold text-white sm:mt-[18px]">{c.title}</h3>
                   <p className="mt-1.5 max-w-[240px] text-[15px] leading-[23.3px] text-muted-dark">{c.text}</p>
                 </li>
               ))}

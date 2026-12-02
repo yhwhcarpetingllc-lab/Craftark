@@ -22,7 +22,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`faq-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className={`flex w-full items-center justify-between gap-6 px-[22px] py-[21px] text-left text-[18px] leading-[27.9px] font-semibold tracking-[-0.2px] ${
+                className={`flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-[16.5px] leading-[24px] sm:gap-6 sm:px-[22px] sm:py-[21px] sm:text-[18px] sm:leading-[27.9px] font-semibold tracking-[-0.2px] ${
                   isOpen ? "text-white" : "text-ink"
                 }`}
               >
@@ -37,12 +37,12 @@ export function FaqList({ items }: { items: FaqItem[] }) {
                 </span>
               </button>
             </h3>
-            <div id={`faq-${i}`} hidden={!isOpen} className="-mt-[2px] px-[22px] pb-[22px]">
+            <div id={`faq-${i}`} hidden={!isOpen} className="-mt-[2px] px-5 pb-5 sm:px-[22px] sm:pb-[22px]">
               {f.a ? (
-                <p className="max-w-[580px] text-[17px] leading-[26.4px] text-muted-dark">{f.a}</p>
+                <p className="max-w-[580px] text-[16px] leading-[25px] text-muted-dark sm:text-[17px] sm:leading-[26.4px]">{f.a}</p>
               ) : (
                 // TODO: answer pending from the client (not in the Figma file).
-                <p className="max-w-[580px] text-[17px] leading-[26.4px] text-muted-dark">
+                <p className="max-w-[580px] text-[16px] leading-[25px] text-muted-dark sm:text-[17px] sm:leading-[26.4px]">
                   It depends on your space and project.{" "}
                   <Link href={ESTIMATE_HREF} className="text-sage hover:underline">
                     Send us your project details

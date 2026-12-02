@@ -6,9 +6,9 @@ export function Purpose() {
   return (
     <section aria-label="Our commitment" className="pt-[17px]">
       <div className="wrap">
-        <div className="grid items-center gap-8 rounded-[4px] bg-ink p-8 sm:px-[52px] sm:py-[52px] lg:grid-cols-[150px_1fr_248px] lg:gap-14">
-          <div className="flex size-[150px] flex-col items-center justify-between rounded-[25px] border border-[#3a3536] bg-text px-4 pt-[22px] pb-[18px]">
-            <Image src="/icons/seal.svg" alt="" width={72} height={68} />
+        <div className="grid items-center gap-7 rounded-[4px] bg-ink p-6 sm:gap-8 sm:px-[52px] sm:py-[52px] lg:grid-cols-[150px_1fr_248px] lg:gap-14">
+          <div className="flex size-[124px] flex-col sm:size-[150px] items-center justify-between rounded-[25px] border border-[#3a3536] bg-text px-3 pt-4 pb-3 sm:px-4 sm:pt-[22px] sm:pb-[18px]">
+            <Image src="/icons/seal.svg" alt="" width={72} height={68} className="h-auto w-[56px] sm:w-[72px]" />
             <p className="text-center text-[11px] leading-[14px] font-semibold text-cream uppercase">Yhwh Truerise with purpose</p>
           </div>
 

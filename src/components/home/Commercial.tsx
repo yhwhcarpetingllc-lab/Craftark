@@ -17,9 +17,9 @@ const audiences = [
 
 export function Commercial() {
   return (
-    <section id="commercial" className="scroll-mt-6 py-[87px]">
+    <section id="commercial" className="scroll-mt-6 py-16 lg:py-[87px]">
       <div className="wrap grid gap-12 lg:grid-cols-[604px_1fr] lg:gap-[57px]">
-        <div className="relative min-h-[420px] overflow-hidden rounded-[4px] bg-placeholder">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-placeholder lg:aspect-auto lg:min-h-[420px]">
           <Image
             src="/img/commercial.webp"
             alt="Office corridor with commercial carpet tile"

@@ -11,7 +11,7 @@ const stats = [
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-6 bg-stone pt-[88px] pb-[75px]">
+    <section id="about" className="scroll-mt-6 bg-stone pt-16 lg:pt-[88px] pb-[75px]">
       <div className="wrap">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_568px] lg:gap-10">
           <div>
@@ -39,7 +39,7 @@ export function About() {
           </div>
         </div>
 
-        <dl className="mt-[91px] grid grid-cols-2 border-t border-muted lg:grid-cols-4">
+        <dl className="mt-14 lg:mt-[91px] grid grid-cols-2 border-t border-muted lg:grid-cols-4">
           {stats.map((s, i) => (
             <div
               key={s.value}
@@ -48,7 +48,7 @@ export function About() {
               }`}
             >
               <dt className="sr-only">{s.label}</dt>
-              <dd className="text-[52px] leading-[52px] font-bold tracking-[-1.6px]">
+              <dd className="text-[44px] leading-[44px] sm:text-[52px] sm:leading-[52px] font-bold tracking-[-1.6px]">
                 <CountUp value={s.value} />
               </dd>
               <dd className="mt-2.5 max-w-[250px] text-[15px] leading-[23.2px] text-muted">{s.label}</dd>

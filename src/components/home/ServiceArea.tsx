@@ -6,7 +6,7 @@ const states = ["New Jersey", "New York", "Pennsylvania"];
 
 export function ServiceArea() {
   return (
-    <section className="pt-[95px] pb-[95px]">
+    <section className="pt-16 lg:pt-[95px] pb-16 lg:pb-[95px]">
       <div className="wrap grid items-start gap-12 lg:grid-cols-[593px_1fr] lg:gap-[41px]">
         <div className="relative aspect-[593/411] overflow-hidden rounded-[4px] bg-placeholder">
           <Image

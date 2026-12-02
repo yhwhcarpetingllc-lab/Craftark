@@ -56,7 +56,7 @@ export function EstimateRequest() {
   }
 
   return (
-    <section id="estimate" className="scroll-mt-6 pt-[102px] pb-[103px]">
+    <section id="estimate" className="scroll-mt-6 pt-18 lg:pt-[102px] pb-18 lg:pb-[103px]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_653px] lg:gap-14">
         <div>
           <Eyebrow>Request an estimate</Eyebrow>
@@ -83,7 +83,7 @@ export function EstimateRequest() {
           </div>
         </div>
 
-        <div className="rounded-[4px] bg-white p-6 sm:p-10">
+        <div className="rounded-[4px] bg-white p-5 sm:p-10">
           {sent ? (
             <div role="status" className="grid min-h-[400px] place-content-center text-center">
               <p className="text-[28px] leading-[1.1] font-bold tracking-[-0.5px]">Thanks, we got your request.</p>

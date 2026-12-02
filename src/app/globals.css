@@ -39,14 +39,14 @@
 }
 
 @utility h-section {
-  font-size: clamp(40px, 4.4vw, 62px);
+  font-size: clamp(34px, 4.4vw, 62px);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.026em;
 }
 
 @utility h-section-sm {
-  font-size: clamp(36px, 3.9vw, 56px);
+  font-size: clamp(32px, 3.9vw, 56px);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -60,6 +60,11 @@ html {
 html,
 body {
   overflow-x: clip;
+}
+
+/* Reserve the scrollbar space so the page does not shift when the intro unlocks scrolling */
+html {
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -195,15 +200,18 @@ html.no-curtain .curtain {
     box-shadow 0.5s var(--ease-out);
   will-change: transform;
 }
-.hover-card:hover {
-  translate: 0 -8px;
-  box-shadow: 0 30px 60px -28px rgba(38, 48, 40, 0.45);
-}
 .hover-card img {
   transition: scale 1.2s var(--ease-out);
 }
-.hover-card:hover img {
-  scale: 1.08;
+/* Only on devices that really hover: on touch screens :hover sticks after a tap */
+@media (hover: hover) {
+  .hover-card:hover {
+    translate: 0 -8px;
+    box-shadow: 0 30px 60px -28px rgba(38, 48, 40, 0.45);
+  }
+  .hover-card:hover img {
+    scale: 1.08;
+  }
 }
 
 /* Buttons: a soft light sweep on hover */
@@ -221,8 +229,76 @@ html.no-curtain .curtain {
   translate: -120% 0;
   transition: translate 0.8s var(--ease-out);
 }
-.btn-sheen:hover::before {
-  translate: 120% 0;
+@media (hover: hover) {
+  .btn-sheen:hover::before {
+    translate: 120% 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Touch & small screens                                               */
+/* ------------------------------------------------------------------ */
+
+a,
+button,
+label,
+summary,
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/*
+ * Mobile rail: on phones a card grid becomes a horizontal, snap-scrolling row with the next card
+ * peeking in, instead of a very long vertical stack. Unlayered on purpose so it beats the grid
+ * utilities on the same element; from 640px up the element's own grid classes apply untouched.
+ */
+@media (width < 40rem) {
+  .mobile-rail {
+    display: flex;
+    gap: 12px;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    padding-bottom: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .mobile-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-rail > * {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .mobile-rail.mobile-rail-narrow > * {
+    flex-basis: 64%;
+  }
+}
+
+/*
+ * Lead CTAs on touch phones: with no hover, the sheen plays once as the button scrolls into view,
+ * tied to scroll position, so the eye lands on the next step without anything blinking.
+ */
+@media (hover: none) and (width < 40rem) {
+  @supports (animation-timeline: view()) {
+    .btn-lead::before {
+      animation: lead-sheen linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 55%;
+    }
+  }
+}
+@keyframes lead-sheen {
+  from {
+    translate: -120% 0;
+  }
+  to {
+    translate: 120% 0;
+  }
 }
 
 /* Custom cursor ring blends with whatever is under it */

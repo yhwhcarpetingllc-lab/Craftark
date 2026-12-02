@@ -14,7 +14,7 @@ const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;
 export function Overview({ page }: { page: ServicePage }) {
   const service = serviceBySlug(page.slug);
   return (
-    <section className="bg-stone pt-[120px] pb-[62px]">
+    <section className="bg-stone pt-18 lg:pt-[120px] pb-[62px]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_568px] lg:gap-10">
         <div className="lg:pt-[21px]">
           <Eyebrow>Overview</Eyebrow>
@@ -52,7 +52,7 @@ const priceOptions = [
 
 export function Price({ page }: { page: ServicePage }) {
   return (
-    <section className="pt-[58px] pb-[94px]">
+    <section className="pt-[58px] pb-16 lg:pb-[94px]">
       <div className="wrap">
         <div className="grid gap-10 rounded-[4px] border-t-4 border-forest bg-white px-6 py-10 sm:px-[52px] sm:pt-[52px] sm:pb-[52px] lg:grid-cols-[1fr_523px] lg:gap-14">
           <div>
@@ -90,11 +90,11 @@ export function Price({ page }: { page: ServicePage }) {
 export function Fit({ page }: { page: ServicePage }) {
   const { fit } = page;
   return (
-    <section className="bg-stone pt-[62px] pb-[88px]">
+    <section className="bg-stone pt-[62px] pb-16 lg:pb-[88px]">
       <div className="wrap">
         <SectionHeader eyebrow="Is it right for you?" title={fit.title} intro={fit.intro} />
-        <div className="mt-[57px] grid gap-4 lg:grid-cols-[685fr_507fr]">
-          <div className="rounded-[4px] bg-ink px-8 py-10 sm:px-10 sm:pt-11 sm:pb-12">
+        <div className="mt-10 lg:mt-[57px] grid gap-4 lg:grid-cols-[685fr_507fr]">
+          <div className="rounded-[4px] bg-ink px-6 py-8 sm:px-10 sm:py-10 sm:pt-11 sm:pb-12">
             <Eyebrow tone="dark">A great fit if</Eyebrow>
             <h3 className="mt-3 text-[clamp(28px,2.4vw,34px)] leading-[1.04] font-bold tracking-[-0.8px] text-white">{fit.yesTitle}</h3>
             <ul className="mt-5 flex flex-col gap-3 text-[16.5px] leading-[25.6px] text-line">
@@ -106,7 +106,7 @@ export function Fit({ page }: { page: ServicePage }) {
               ))}
             </ul>
           </div>
-          <div className="rounded-[4px] bg-white px-8 py-10 sm:px-10 sm:pt-11 sm:pb-12">
+          <div className="rounded-[4px] bg-white px-6 py-8 sm:px-10 sm:py-10 sm:pt-11 sm:pb-12">
             <Eyebrow>Consider another option if</Eyebrow>
             <h3 className="mt-3 text-[clamp(28px,2.4vw,34px)] leading-[1.04] font-bold tracking-[-0.8px]">{fit.noTitle}</h3>
             <ul className="mt-5 flex flex-col gap-3">
@@ -136,7 +136,7 @@ export function Fit({ page }: { page: ServicePage }) {
 export function Benefits({ page }: { page: ServicePage }) {
   const { benefits } = page;
   return (
-    <section className="bg-ink pt-[124px] pb-[120px]">
+    <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
       <div className="wrap">
         <SectionHeader
           tone="dark"
@@ -149,13 +149,13 @@ export function Benefits({ page }: { page: ServicePage }) {
             </ArrowButton>
           }
         />
-        <ul className="mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 lg:mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
           {benefits.items.map((b) => (
-            <li key={b.title} className="hover-card min-h-[217px] rounded-[4px] bg-forest-2 p-[26px]">
-              <span className="grid size-[42px] place-items-center rounded-[3px] bg-sage text-ink">
+            <li key={b.title} className="hover-card rounded-[4px] bg-forest-2 p-5 max-sm:flex max-sm:gap-4 sm:min-h-[217px] sm:p-[26px]">
+              <span className="grid size-[42px] shrink-0 place-items-center rounded-[3px] bg-sage text-ink">
                 <Icon name={b.icon} size={20} />
               </span>
-              <h3 className="mt-[18px] text-[19px] leading-[29.5px] font-bold text-white">{b.title}</h3>
+              <h3 className="text-[19px] leading-[29.5px] font-bold text-white sm:mt-[18px]">{b.title}</h3>
               <p className="mt-1.5 max-w-[240px] text-[15px] leading-[23.3px] text-muted-dark">{b.text}</p>
             </li>
           ))}
@@ -168,7 +168,7 @@ export function Benefits({ page }: { page: ServicePage }) {
 export function Included({ page }: { page: ServicePage }) {
   const { included } = page;
   return (
-    <section className="py-[120px]">
+    <section className="py-18 lg:py-[120px]">
       <div className="wrap grid gap-12 lg:grid-cols-[511px_1fr] lg:gap-[72px]">
         <div>
           <Eyebrow>What’s included</Eyebrow>
@@ -202,7 +202,7 @@ export function Included({ page }: { page: ServicePage }) {
 
 export function HowItWorks({ page }: { page: ServicePage }) {
   return (
-    <section className="bg-stone pt-[69px] pb-[95px]">
+    <section className="bg-stone pt-[69px] pb-16 lg:pb-[95px]">
       <div className="wrap">
         <SectionHeader
           eyebrow="How it works"
@@ -210,9 +210,9 @@ export function HowItWorks({ page }: { page: ServicePage }) {
           intro={page.stepsIntro}
           action={<ArrowButton href="/process">Full Process</ArrowButton>}
         />
-        <ol className="mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 lg:mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
           {page.steps.map((s, i) => (
-            <li key={s.title} className="hover-card min-h-[228px] rounded-[4px] bg-white p-[26px]">
+            <li key={s.title} className="hover-card rounded-[4px] bg-white p-5 sm:min-h-[228px] sm:p-[26px]">
               <span className="inline-block rounded-[3px] bg-ink px-2.5 py-[5px] text-[12px] leading-[18.6px] font-semibold tracking-[1px] text-white">
                 Step 0{i + 1}
               </span>
@@ -261,7 +261,7 @@ export function Related({ page }: { page: ServicePage }) {
           title={page.related.title}
           action={<ArrowButton href="/services">All Services</ArrowButton>}
         />
-        <ul className="mt-[100px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3 max-lg:mt-12">
+        <ul className="mobile-rail mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-[100px] lg:grid-cols-3">
           {page.related.items.map((r) => {
             const s = serviceBySlug(r.slug);
             return <RelatedCard key={r.slug} slug={r.slug} title={s.title} image={s.image} text={r.text} />;
@@ -274,14 +274,17 @@ export function Related({ page }: { page: ServicePage }) {
 
 export function RelatedCard({ slug, title, image, text }: { slug: string; title: string; image: string; text: string }) {
   return (
-    <li className="hover-card flex min-h-[458px] flex-col rounded-[4px] bg-white p-2.5">
+    <li className="hover-card group/card relative flex cursor-pointer sm:min-h-[458px] flex-col rounded-[4px] bg-white p-2.5">
       <div className="relative aspect-[371/278] overflow-hidden rounded-[4px] bg-placeholder">
         <Image src={image} alt={title} fill sizes="(min-width: 1024px) 371px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-1 flex-col px-2.5 pt-5 pb-3.5">
-        <h3 className="text-[24px] leading-[25px] font-bold tracking-[-0.4px] text-text">{title}</h3>
+        <h3 className="text-[24px] leading-[25px] font-bold tracking-[-0.4px] text-text transition-colors group-hover/card:text-forest">{title}</h3>
         <p className="mt-2.5 text-[15px] leading-[23.2px] text-gray">{text}</p>
-        <Link href={serviceHref(slug)} className="group mt-auto inline-flex items-center gap-2 self-start pt-5 text-[15px] font-semibold text-text">
+        <Link
+          href={serviceHref(slug)}
+          className="group mt-auto inline-flex items-center gap-2 self-start pt-5 text-[15px] font-semibold text-text after:absolute after:inset-0 after:z-[1] after:rounded-[4px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-forest"
+        >
           View service
           <ArrowChip className="size-6 bg-text text-[12px] text-white" />
         </Link>
@@ -295,13 +298,13 @@ export function IncludedItems({ items }: { items: { icon: IconName; title: strin
   return (
         <ol className="flex flex-col gap-2.5">
           {items.map((item, i) => (
-            <li key={item.title} className="hover-card flex gap-[18px] rounded-[4px] bg-white px-6 py-[22px]">
-              <span className="grid size-[52px] shrink-0 place-items-center rounded-[3px] bg-ink text-sage">
+            <li key={item.title} className="hover-card flex gap-4 rounded-[4px] bg-white px-5 py-5 sm:gap-[18px] sm:px-6 sm:py-[22px]">
+              <span className="grid size-11 sm:size-[52px] shrink-0 place-items-center rounded-[3px] bg-ink text-sage">
                 <Icon name={item.icon} size={24} />
               </span>
               <div>
                 <p className="text-[12px] leading-[18.6px] font-semibold tracking-[1.4px] text-muted">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-[20px] leading-[31px] font-bold tracking-[-0.2px]">{item.title}</h3>
+                <h3 className="mt-1 text-[18px] leading-[26px] font-bold tracking-[-0.2px] sm:mt-2 sm:text-[20px] sm:leading-[31px]">{item.title}</h3>
                 <p className="mt-1 text-[15.5px] leading-[24px] text-muted">{item.text}</p>
               </div>
             </li>

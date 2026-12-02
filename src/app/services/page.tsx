@@ -109,7 +109,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="bg-ink pt-[124px] pb-[120px]">
+        <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               tone="dark"
@@ -122,13 +122,13 @@ export default function ServicesPage() {
                 </ArrowButton>
               }
             />
-            <ol className="mt-[57px] grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+            <ol className="mt-10 lg:mt-[57px] grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
               {materials.map((m, i) => (
                 <li key={m.title} className="hover-card flex min-h-[150px] flex-col rounded-[4px] bg-forest-2 p-5">
                   <span className="text-[12px] leading-[18.6px] font-semibold tracking-[1.4px] text-khaki">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-auto pt-4 text-[19px] leading-[29.5px] font-bold tracking-[-0.2px] text-white">{m.title}</h3>
+                  <h3 className="mt-auto pt-4 text-[17px] leading-[23px] sm:text-[19px] sm:leading-[29.5px] font-bold tracking-[-0.2px] text-white">{m.title}</h3>
                   <p className="mt-1.5 text-[14px] leading-[21.7px] text-muted-dark">{m.text}</p>
                 </li>
               ))}
@@ -136,7 +136,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="pt-[120px] pb-[120px]">
+        <section className="pt-18 lg:pt-[120px] pb-18 lg:pb-[120px]">
           <div className="wrap grid gap-12 lg:grid-cols-[1fr_682px] lg:gap-10">
             <div>
               <Eyebrow>Service questions</Eyebrow>

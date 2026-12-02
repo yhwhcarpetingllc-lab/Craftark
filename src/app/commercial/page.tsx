@@ -85,16 +85,16 @@ export default function CommercialPage() {
         />
 
         {/* Who we work with */}
-        <section className="pt-[124px] pb-[122px]">
+        <section className="pt-18 lg:pt-[124px] pb-18 lg:pb-[122px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Who we work with"
               title={"Built around how\nyour property runs."}
               intro="Different teams need different things from a flooring partner. Here’s what each one gets."
             />
-            <ul className="mt-[46px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mobile-rail mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-[46px] lg:grid-cols-3">
               {audiences.map((a) => (
-                <li key={a.title} className="hover-card flex min-h-[520px] flex-col rounded-[4px] bg-white p-2.5">
+                <li key={a.title} className="hover-card flex flex-col sm:min-h-[520px] rounded-[4px] bg-white p-2.5">
                   <div className="relative aspect-[371/278] overflow-hidden rounded-[4px] bg-placeholder">
                     <Image
                       src={`/img/pages/${a.image}.webp`}
@@ -126,12 +126,12 @@ export default function CommercialPage() {
         </section>
 
         {/* Property types */}
-        <section className="bg-ink pt-[124px] pb-[120px]">
+        <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader tone="dark" eyebrow="Property types" title="Where we install." intro="From a single unit turnover to full common-area replacements." />
-            <ul className="mt-[57px] grid gap-px overflow-hidden rounded-[4px] border border-line-dark bg-line-dark sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 lg:mt-[57px] grid gap-px overflow-hidden rounded-[4px] border border-line-dark bg-line-dark sm:grid-cols-2 lg:grid-cols-3">
               {propertyTypes.map((p) => (
-                <li key={p.title} className="flex gap-4 bg-ink px-[26px] py-7">
+                <li key={p.title} className="flex gap-4 bg-ink px-5 py-6 sm:px-[26px] sm:py-7">
                   <span className="grid size-11 shrink-0 place-items-center rounded-[3px] bg-forest-2 text-sage">
                     <Icon name={p.icon} size={22} />
                   </span>
@@ -146,9 +146,9 @@ export default function CommercialPage() {
         </section>
 
         {/* How commercial projects run */}
-        <section className="py-[120px]">
+        <section className="py-18 lg:py-[120px]">
           <div className="wrap grid gap-12 lg:grid-cols-[568px_1fr] lg:gap-[70px]">
-            <div className="relative min-h-[420px] overflow-hidden rounded-[4px] bg-placeholder">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-placeholder lg:aspect-auto lg:min-h-[420px]">
               <Image
                 src="/img/pages/commercial-comm-process.webp"
                 alt="Commercial flooring project in progress"
@@ -174,11 +174,11 @@ export default function CommercialPage() {
         </section>
 
         {/* Featured project */}
-        <section className="bg-stone pt-[66px] pb-[84px]">
+        <section className="bg-stone pt-[66px] pb-16 lg:pb-[84px]">
           <div className="wrap">
             <SectionHeader eyebrow="Featured project" title={"Commercial\nbefore and after."} intro="Drag the slider to compare." />
             {/* TODO: placeholder project from Figma. Replace name, details, and photos with a real commercial job. */}
-            <div className="mt-[57px] grid gap-4 lg:grid-cols-[824fr_366fr]">
+            <div className="mt-10 lg:mt-[57px] grid gap-4 lg:grid-cols-[824fr_366fr]">
               <div className="rounded-[4px] bg-white p-2.5">
                 <BeforeAfter before="/img/pages/commercial-comm-before-1.webp" after="/img/pages/commercial-comm-after-1.webp" alt="Office floor" />
                 <div className="flex flex-wrap items-end justify-between gap-2 px-2 pt-4 pb-3">
@@ -189,7 +189,7 @@ export default function CommercialPage() {
                   <p className="text-[14px] leading-[21.7px] text-gray">City, NJ · timeline</p>
                 </div>
               </div>
-              <aside className="flex flex-col rounded-[4px] bg-ink p-9">
+              <aside className="flex flex-col rounded-[4px] bg-ink p-6 sm:p-9">
                 <Eyebrow tone="dark">Project summary</Eyebrow>
                 <h3 className="mt-4 text-[28px] leading-[29px] font-bold tracking-[-0.7px] text-white">Project name</h3>
                 <p className="mt-4 text-[15.5px] leading-[24px] text-muted-dark">
@@ -218,7 +218,7 @@ export default function CommercialPage() {
         {/* Commercial quote band */}
         <section className="pt-[52px] pb-[68px]">
           <div className="wrap">
-            <div className="flex flex-col gap-8 rounded-[4px] bg-ink px-8 py-12 sm:px-[52px] lg:flex-row lg:items-center lg:justify-between lg:py-14">
+            <div className="flex flex-col gap-8 rounded-[4px] bg-ink px-6 py-10 sm:px-[52px] sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:py-14">
               <div>
                 <Eyebrow tone="dark">Commercial quote</Eyebrow>
                 <h2 className="mt-3.5 text-[clamp(32px,3vw,42px)] leading-[1.04] font-bold tracking-[-1px] text-white">
@@ -237,7 +237,7 @@ export default function CommercialPage() {
         </section>
 
         {/* FAQ */}
-        <section className="pb-[120px]">
+        <section className="pb-18 lg:pb-[120px]">
           <div className="wrap grid gap-12 lg:grid-cols-[1fr_682px] lg:gap-10">
             <div>
               <Eyebrow>Commercial questions</Eyebrow>

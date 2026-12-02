@@ -5,7 +5,7 @@ import { ArrowButton, Eyebrow } from "../ui";
 
 // Video slots are empty in the Figma file. Swap each placeholder for a <video> (or embed) once clips are ready.
 const reels = [
-  { id: "reel-home", label: "Play project video 1", className: "sm:col-span-2 aspect-[590/524] lg:aspect-auto" },
+  { id: "reel-home", label: "Play project video 1", className: "aspect-[295/524] sm:col-span-2 sm:aspect-[590/524] lg:aspect-auto" },
   { id: "reel-home-2", label: "Play project video 2", className: "aspect-[295/524]" },
   { id: "reel-home-3", label: "Play project video 3", className: "aspect-[295/524]" },
 ];
@@ -37,7 +37,7 @@ export function Reels({
           </ArrowButton>
         </div>
 
-        <div className="mt-[57px] grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mobile-rail mobile-rail-narrow mt-10 grid gap-3.5 sm:grid-cols-2 lg:mt-[57px] lg:grid-cols-4">
           {reels.map((r) => (
             <div
               key={r.id}

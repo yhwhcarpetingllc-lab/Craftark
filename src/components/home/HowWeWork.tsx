@@ -4,7 +4,7 @@ import { ArrowButton, CheckItem, Eyebrow } from "../ui";
 
 export function HowWeWork() {
   return (
-    <section id="how-we-work" className="scroll-mt-6 bg-ink pt-[120px] pb-[120px]">
+    <section id="how-we-work" className="scroll-mt-6 bg-ink pt-18 lg:pt-[120px] pb-18 lg:pb-[120px]">
       <div className="wrap">
         <Eyebrow tone="dark">How we work with you</Eyebrow>
         <h2 className="h-section mt-4 text-line">
@@ -19,10 +19,10 @@ export function HowWeWork() {
           lines, and install it under one estimate, so one team is responsible from start to finish.
         </p>
 
-        <WorkOptionCards className="mt-[61px]" />
+        <WorkOptionCards className="mt-10 lg:mt-[61px]" />
 
         <p className="mt-[22px] flex flex-wrap gap-x-6 gap-y-2 text-[14px] leading-[21.7px] text-khaki">
-          <Link href="/supply-install" className="text-white/90 hover:text-white">
+          <Link href="/supply-install" className="-my-2 py-2 text-white/90 hover:text-white">
             Compare both options in detail →
           </Link>
           <span>Material availability, lead times, and warranties depend on the manufacturer and are confirmed on each estimate.</span>
@@ -35,10 +35,10 @@ export function HowWeWork() {
 /** The three ways to work with us (home page and /supply-install). */
 export function WorkOptionCards({ className = "" }: { className?: string }) {
   return (
-        <div className={`grid gap-4 lg:grid-cols-3 ${className}`}>
+        <div className={`mobile-rail grid gap-4 lg:grid-cols-3 ${className}`}>
           {/* Installation only */}
-          <article className="flex flex-col rounded-[4px] bg-forest p-9 pt-9">
-            <div className="flex items-center justify-between gap-4">
+          <article className="flex flex-col rounded-[4px] bg-forest p-6 sm:p-9">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <p className="text-[12px] leading-[18.6px] font-semibold tracking-[1.2px] text-khaki uppercase">You have the flooring</p>
               <span className="rounded-[3px] bg-sage px-2.5 py-[5px] text-[12px] leading-[18.6px] font-semibold text-ink">
                 Our core service
@@ -64,7 +64,7 @@ export function WorkOptionCards({ className = "" }: { className?: string }) {
           </article>
 
           {/* Supply & install */}
-          <article className="flex flex-col rounded-[4px] border border-sage bg-white p-9 pt-[34px]">
+          <article className="flex flex-col rounded-[4px] border border-sage bg-white p-6 sm:p-9 sm:pt-[34px]">
             <p className="text-[12px] leading-[18.6px] font-semibold tracking-[1.2px] text-muted uppercase">Material + labor</p>
             <h3 className="mt-[18px] text-[clamp(30px,2.6vw,37.4px)] leading-[1.04] font-bold tracking-[-0.9px]">Supply &amp; Install</h3>
             <p className="mt-4 max-w-[310px] text-[16px] leading-[24.8px] text-muted">
@@ -84,7 +84,7 @@ export function WorkOptionCards({ className = "" }: { className?: string }) {
           </article>
 
           {/* Not sure yet */}
-          <article className="flex flex-col rounded-[4px] bg-forest p-9 pt-[34px]">
+          <article className="flex flex-col rounded-[4px] bg-forest p-6 sm:p-9 sm:pt-[34px]">
             <p className="text-[12px] leading-[18.6px] font-semibold tracking-[1.2px] text-khaki uppercase">Still deciding</p>
             <h3 className="mt-[18px] text-[clamp(30px,2.6vw,37.4px)] leading-[1.04] font-bold tracking-[-0.9px] text-white">
               Not Sure Yet

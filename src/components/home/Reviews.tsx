@@ -25,15 +25,15 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <section className="bg-stone pt-[69px] pb-[116px]">
+    <section className="bg-stone pt-[69px] pb-18 lg:pb-[116px]">
       <div className="wrap">
         <Eyebrow>Client reviews</Eyebrow>
         <h2 className="h-section mt-4">What our clients say.</h2>
         <p className="mt-4 text-[18px] leading-[27.9px] text-muted">Verified reviews from completed projects.</p>
 
-        <ul className="mt-[46px] grid gap-[18px] md:grid-cols-3">
+        <ul className="mt-10 lg:mt-[46px] grid gap-[18px] md:grid-cols-3">
           {reviews.map((r, i) => (
-            <li key={i} className="hover-card flex min-h-[452px] flex-col rounded-[4px] bg-white px-6 pt-6 pb-[27px]">
+            <li key={i} className="hover-card flex flex-col sm:min-h-[452px] rounded-[4px] bg-white px-6 pt-6 pb-[27px]">
               <div className="flex gap-[3px]" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }, (_, j) => (
                   <Image key={j} src="/icons/star.svg" alt="" width={16} height={16} />

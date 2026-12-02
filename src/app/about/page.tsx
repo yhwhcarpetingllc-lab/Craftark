@@ -89,7 +89,7 @@ export default function AboutPage() {
         />
 
         {/* Our story */}
-        <section className="bg-stone pt-[120px] pb-[69px]">
+        <section className="bg-stone pt-18 lg:pt-[120px] pb-[69px]">
           <div className="wrap grid gap-12 lg:grid-cols-[568px_1fr] lg:gap-[72px]">
             <div className="relative aspect-[568/560] overflow-hidden rounded-[4px] bg-placeholder">
               <Image src="/img/pages/about-story.webp" alt="YHWH TRUERISE crew at work" fill sizes="(min-width: 1024px) 568px, 100vw" className="object-cover" />
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </section>
 
         {/* Mission, vision & purpose */}
-        <section className="pt-[124px] pb-[125px]">
+        <section className="pt-18 lg:pt-[124px] pb-18 lg:pb-[125px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Mission, vision & purpose"
@@ -129,13 +129,13 @@ export default function AboutPage() {
             />
             <ul className="mt-9 grid gap-[14px] lg:grid-cols-3">
               {principles.map((p) => (
-                <li key={p.label} className="min-h-[266px] rounded-[4px] border-t-[3px] border-sage bg-ink px-9 pt-[33px] pb-9">
+                <li key={p.label} className="rounded-[4px] border-t-[3px] border-sage bg-ink px-6 py-7 sm:min-h-[266px] sm:px-9 sm:pt-[33px] sm:pb-9">
                   <p className="text-[12px] leading-[18.6px] font-semibold tracking-[1.7px] text-sage uppercase">{p.label}</p>
                   <p className="mt-[13px] text-[clamp(20px,1.7vw,23px)] leading-[1.4] tracking-[-0.2px] text-white">{p.text}</p>
                 </li>
               ))}
             </ul>
-            <div className="mt-[29px] flex flex-col gap-4 rounded-[4px] bg-forest px-[34px] py-[34px] lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-[29px] flex flex-col gap-4 rounded-[4px] bg-forest px-6 py-7 sm:p-[34px] lg:flex-row lg:items-center lg:justify-between">
               <p className="text-[clamp(24px,2.3vw,32px)] leading-[1.4] font-bold tracking-[-0.6px] text-white">
                 Precision in every detail. <span className="text-sage">Integrity in every commitment.</span>
               </p>
@@ -145,7 +145,7 @@ export default function AboutPage() {
         </section>
 
         {/* Values */}
-        <section className="bg-ink pt-[124px] pb-[120px]">
+        <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               tone="dark"
@@ -153,7 +153,7 @@ export default function AboutPage() {
               title={"Five values,\non every job."}
               intro="Values only matter if you can see them on site. Here’s what each one looks like in practice."
             />
-            <ol className="mt-[57px] grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mobile-rail mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-[57px] lg:grid-cols-5">
               {values.map((v, i) => (
                 <li key={v.title} className="hover-card min-h-[211px] rounded-[4px] bg-forest p-6">
                   <span className="text-[12px] leading-[18.6px] font-semibold tracking-[1.4px] text-sage">0{i + 1}</span>
@@ -166,20 +166,20 @@ export default function AboutPage() {
         </section>
 
         {/* Why choose us */}
-        <section id="why-us" className="scroll-mt-6 pt-[124px] pb-[120px]">
+        <section id="why-us" className="scroll-mt-6 pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Why choose us"
               title={"Why choose\nYHWH TRUERISE?"}
               intro="Six reasons homeowners, property managers, and contractors choose us over other flooring companies."
             />
-            <ul className="mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 lg:mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-3">
               {reasons.map((r) => (
-                <li key={r.title} className="hover-card min-h-[204px] rounded-[4px] bg-white p-[26px]">
-                  <span className="grid size-[46px] place-items-center rounded-[3px] bg-ink text-sage">
+                <li key={r.title} className="hover-card rounded-[4px] bg-white p-5 max-sm:flex max-sm:gap-4 sm:min-h-[204px] sm:p-[26px]">
+                  <span className="grid size-[46px] shrink-0 place-items-center rounded-[3px] bg-ink text-sage">
                     <Icon name={r.icon} size={22} />
                   </span>
-                  <h3 className="mt-5 text-[20px] leading-[31px] font-bold tracking-[-0.2px]">{r.title}</h3>
+                  <h3 className="text-[20px] leading-[31px] font-bold tracking-[-0.2px] sm:mt-5">{r.title}</h3>
                   <p className="mt-1.5 max-w-[341px] text-[15px] leading-[23.3px] text-muted">{r.text}</p>
                 </li>
               ))}

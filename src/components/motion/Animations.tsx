@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect } from "react";
+import { resetScrollForNavigation } from "./MotionProvider";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -24,7 +25,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  */
 
 const EXPO = "expo.out";
-let firstLoad = true;
+/**
+ * Path the choreography last ran for. A client-side navigation is detected by an actual path change,
+ * not by how many times the effect ran: React re-runs effects on the same page (Strict Mode, Fast
+ * Refresh), and treating that as a navigation used to flash the route curtain after the intro.
+ */
+let lastPath: string | null = null;
 
 function inHero(el: Element) {
   return !!el.closest("main > section:first-child");
@@ -37,13 +43,20 @@ function heroIntro(delay: number) {
 
   const media = hero.querySelector("[data-hero-media]");
   if (media) {
+    // Frame and photo move as one: same duration and ease, gentle zoom, GPU-composited
+    const INTRO = { duration: 2, ease: "power4.inOut" };
     tl.fromTo(
       media,
       { clipPath: "inset(14% 10% 14% 10% round 32px)" },
-      { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.8, ease: "expo.inOut" },
+      { clipPath: "inset(0% 0% 0% 0% round 0px)", ...INTRO },
       0,
     );
-    tl.from(media.querySelector("img"), { scale: 1.45, duration: 2.4, ease: "expo.inOut" }, 0);
+    tl.fromTo(
+      media.querySelector("img"),
+      { scale: 1.18, transformOrigin: "50% 50%", force3D: true },
+      { scale: 1, ...INTRO, clearProps: "transform" },
+      0,
+    );
   }
 
   const title = hero.querySelector<HTMLElement>("[data-hero-title]");
@@ -156,9 +169,21 @@ function photos() {
 
 /** Cards rise and swing into place in staggered batches. */
 function cards() {
-  const items = gsap.utils
-    .toArray<HTMLElement>("main section :is(ul, ol).grid > li")
-    .filter((li) => !inHero(li) && !li.closest("[data-pin-steps]"));
+  // On phones, cards inside a .mobile-rail scroll sideways: the rail clips vertical motion, so they slide in from the right instead
+  const phone = window.matchMedia("(max-width: 639px)").matches;
+  const all = gsap.utils
+    .toArray<HTMLElement>("main section :is(ul, ol, div).grid > :is(li, div)")
+    .filter((el) => !inHero(el) && !el.closest("[data-pin-steps]") && (el.tagName === "LI" || el.parentElement?.classList.contains("mobile-rail")));
+  const railed = phone ? all.filter((el) => el.parentElement?.classList.contains("mobile-rail")) : [];
+  const items = all.filter((el) => !railed.includes(el) && (el.tagName === "LI" || !el.parentElement?.classList.contains("mobile-rail")));
+
+  if (railed.length) {
+    gsap.set(railed, { autoAlpha: 0, x: 90 });
+    ScrollTrigger.batch(railed, {
+      start: "top 90%",
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, x: 0, duration: 1.1, ease: EXPO, stagger: 0.1, overwrite: true }),
+    });
+  }
   if (!items.length) return;
 
   gsap.set(items, { autoAlpha: 0, y: 110, rotateX: -28, transformPerspective: 1400, transformOrigin: "50% 0%" });
@@ -276,8 +301,12 @@ function pinnedSteps(mm: gsap.MatchMedia) {
       if (img) tl.from(img, { scale: 1.6, duration: 1.2, ease: "power2.out" }, i * 0.95);
     });
   });
-  mm.add("(max-width: 1023px)", () => {
+  mm.add("(min-width: 640px) and (max-width: 1023px)", () => {
     gsap.from(steps, { y: 80, autoAlpha: 0, duration: 1.1, ease: EXPO, stagger: 0.1, scrollTrigger: { trigger: section, start: "top 75%" } });
+  });
+  // Phones: the steps sit in a horizontal rail (it clips vertical motion), so slide them in sideways
+  mm.add("(max-width: 639px)", () => {
+    gsap.from(steps, { x: 80, autoAlpha: 0, duration: 1.1, ease: EXPO, stagger: 0.1, scrollTrigger: { trigger: section, start: "top 60%" } });
   });
 }
 
@@ -365,9 +394,16 @@ export function Animations() {
     let ctx: gsap.Context | undefined;
     const mm = gsap.matchMedia();
     let restoreMarquee: (() => void) | undefined;
-    const isFirst = firstLoad;
-    firstLoad = false;
-    if (!isFirst) root.classList.remove("no-curtain");
+    const navigated = lastPath !== null && lastPath !== pathname;
+    const isFirst = !navigated && !root.classList.contains("curtain-armed");
+    lastPath = pathname;
+    if (navigated) {
+      // From now on every route change gets the curtain
+      root.classList.add("curtain-armed");
+      root.classList.remove("no-curtain");
+      // Start the new page at the top (or at its #section) before any scroll trigger is created
+      resetScrollForNavigation();
+    }
 
     const run = () => {
       ctx = gsap.context(() => {
@@ -390,7 +426,8 @@ export function Animations() {
       });
       root.classList.add("anim-ready");
       // Layout settles after fonts/images; recompute trigger positions
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      // Recompute trigger positions once the hero entrance is done, so the heavy refresh can’t stutter it
+      gsap.delayedCall(2.6, () => ScrollTrigger.refresh());
     };
 
     let cancelled = false;

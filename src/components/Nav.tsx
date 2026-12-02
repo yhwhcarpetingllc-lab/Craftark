@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ESTIMATE_HREF, navLinks } from "@/lib/site";
+import { contact, ESTIMATE_HREF, navLinks } from "@/lib/site";
+import { getLenis } from "./motion/MotionProvider";
 import { ArrowButton } from "./ui";
 
 export function Nav() {
@@ -39,7 +40,30 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Mobile menu: freeze the page behind it and close on Escape
+  useEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    const lenis = getLenis();
+    lenis?.stop();
+    html.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      lenis?.start();
+      html.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
+    <>
+    {/* Dims the page under the open mobile menu; tapping it closes the menu */}
+    <div
+      aria-hidden
+      onClick={() => setOpen(false)}
+      className={`fixed inset-0 z-30 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+    />
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[translate,background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out)] ${
         scrolled || open ? "bg-ink/88 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur-md" : "bg-transparent"
@@ -92,7 +116,7 @@ export function Nav() {
         className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out)] lg:hidden ${
           open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
-        aria-hidden={!open}
+        inert={!open}
       >
         <div className="overflow-hidden">
           <nav aria-label="Mobile" className="wrap pb-5">
@@ -115,9 +139,69 @@ export function Nav() {
                 {ctaLabel}
               </ArrowButton>
             </div>
+            <a href={contact.phoneHref} className="mt-3 flex h-11 items-center justify-center gap-2 text-[15px] font-medium text-white/85">
+              Or call <span className="font-semibold text-white">{contact.phone}</span>
+            </a>
           </nav>
         </div>
       </div>
     </header>
+    <MobileCtaBar hidden={open} label={isHome ? "Get my Installation Quote" : "Get a Free Estimate"} />
+    </>
+  );
+}
+
+/**
+ * Phones only: a slim bar pinned to the bottom with the two actions people come for (estimate, call).
+ * Appears once the hero is scrolled past and steps aside while the estimate form, the closing CTA,
+ * or the footer is on screen, so it never covers the content it points to.
+ */
+function MobileCtaBar({ hidden, label }: { hidden: boolean; label: string }) {
+  const [pastHero, setPastHero] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      setBlocked(visible.size > 0);
+    });
+    document.querySelectorAll("#estimate, [data-final-cta], footer").forEach((el) => io.observe(el));
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  const show = pastHero && !blocked && !hidden;
+
+  return (
+    <div
+      inert={!show}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/92 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-12px_30px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md transition-transform duration-500 ease-[var(--ease-out)] sm:hidden ${
+        show ? "translate-y-0" : "translate-y-full"
+      }`}
+    >
+      <div className="flex gap-2.5">
+        <a
+          href={contact.phoneHref}
+          aria-label={`Call ${contact.phone}`}
+          className="grid size-[50px] shrink-0 place-items-center rounded-[4px] border border-white/35 bg-white/8 text-white"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" strokeLinejoin="round" />
+          </svg>
+        </a>
+        {/* The bar itself is the emphasis: keep the button at the call button's height, no glow or sweep */}
+        <ArrowButton href={ESTIMATE_HREF} variant="sage" emphasis="plain" className="min-h-[50px]! flex-1">
+          {label}
+        </ArrowButton>
+      </div>
+    </div>
   );
 }

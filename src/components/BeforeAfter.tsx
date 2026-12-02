@@ -30,7 +30,8 @@ export function BeforeAfter({ before, after, alt }: { before: string; after: str
         value={pos}
         onChange={(e) => setPos(Number(e.target.value))}
         aria-label="Drag to compare before and after"
-        className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+        // touch-pan-y: a vertical swipe over the photo still scrolls the page on phones
+        className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
       />
     </div>
   );

@@ -13,7 +13,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" data-pin-steps className="scroll-mt-6 bg-ink pt-[120px] pb-[130px] lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-20">
+    <section id="process" data-pin-steps className="scroll-mt-6 bg-ink pt-18 pb-18 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-20">
       <div className="wrap">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -34,7 +34,7 @@ export function Process() {
         <div aria-hidden className="mt-[58px] hidden h-0.5 overflow-hidden rounded-full bg-line-dark lg:block">
           <div data-pin-bar className="h-full origin-left scale-x-0 bg-sage" />
         </div>
-        <ol className="mt-[58px] grid lg:mt-8 gap-x-3.5 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mobile-rail mt-10 grid gap-x-3.5 gap-y-12 sm:grid-cols-2 lg:mt-8 lg:grid-cols-5">
           {steps.map((s, i) => (
             <li key={s.title}>
               <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-forest-2">

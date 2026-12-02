@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ESTIMATE_HREF } from "@/lib/site";
 
 type ButtonVariant = "sage" | "dark" | "outline" | "ghost";
 
@@ -18,21 +19,45 @@ type ArrowButtonProps = {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: "sm" | "md";
+  /**
+   * Phones only. "lead" = the conversion CTA: full width, taller, soft glow and a light sweep as it scrolls in.
+   * "plain" = a navigational button: content width, and dark buttons drop to an outline so they never compete.
+   * Defaults to "lead" for filled buttons that open (or submit) the estimate form, "plain" otherwise.
+   */
+  emphasis?: "lead" | "plain";
   className?: string;
 } & ({ href: string; type?: never } | { href?: never; type: "submit" | "button" });
 
+const leadGlow: Partial<Record<ButtonVariant, string>> = {
+  sage: "max-sm:shadow-[0_18px_40px_-18px_rgba(168,198,134,0.8)]",
+  dark: "max-sm:shadow-[0_18px_36px_-16px_rgba(38,48,40,0.6)]",
+};
+
 /** Pill-shaped CTA with the square arrow chip used across the design. */
-export function ArrowButton({ children, variant = "dark", size = "md", className = "", ...rest }: ArrowButtonProps) {
+export function ArrowButton({ children, variant = "dark", size = "md", emphasis, className = "", ...rest }: ArrowButtonProps) {
   const s = buttonStyles[variant];
-  const classes = `btn-sheen group inline-flex shrink-0 items-center justify-between whitespace-nowrap rounded-[4px] font-semibold transition-[background-color,color,scale] active:scale-[0.97] ${
-    size === "sm" ? "h-[42px] gap-3 pl-4 pr-1.5 text-[14px]" : "h-[50px] gap-4 pl-5 pr-2 text-[15px]"
-  } ${s.button} ${className}`;
+  const converts = rest.href === ESTIMATE_HREF || rest.type === "submit";
+  const filled = variant === "sage" || variant === "dark";
+  const lead = size === "md" && (emphasis ?? (converts && filled ? "lead" : "plain")) === "lead";
+  // Navigational dark buttons read as outlines on phones, so the filled ones are always "the next step".
+  const quiet = size === "md" && !lead && variant === "dark";
+
+  const sizing =
+    size === "sm"
+      ? "h-[42px] gap-3 pl-4 pr-1.5 text-[14px] whitespace-nowrap"
+      : lead
+        ? `btn-lead min-h-[56px] gap-4 py-2 pl-5 pr-2 text-[16px] leading-[1.25] max-sm:w-full sm:min-h-[50px] sm:text-[15px] ${leadGlow[variant] ?? ""}`
+        : "min-h-[46px] gap-4 py-1.5 pl-5 pr-1.5 text-[15px] leading-[1.25] sm:min-h-[50px] sm:py-2 sm:pr-2";
+  // On phones a label may wrap; lead buttons span the column (easy to hit, never overflow a card).
+  const classes = `btn-sheen group inline-flex shrink-0 items-center justify-between text-left sm:whitespace-nowrap rounded-[4px] font-semibold transition-[background-color,color,scale] active:scale-[0.97] ${sizing} ${s.button} ${
+    quiet ? "max-sm:border max-sm:border-ink max-sm:bg-transparent max-sm:text-ink" : ""
+  } ${className}`;
   const arrow = (
     <span
       aria-hidden
-      className={`grid place-items-center rounded-[3px] transition-transform group-hover:translate-x-0.5 ${
-        size === "sm" ? "size-[30px]" : "size-[34px]"
-      } ${s.arrow}`}
+      className={`grid shrink-0 place-items-center rounded-[3px] transition-transform group-hover:translate-x-0.5 ${
+        size === "sm" ? "size-[30px]" : lead ? "size-[40px] sm:size-[34px]" : "size-[34px]"
+      } ${s.arrow} ${quiet ? "max-sm:bg-ink max-sm:text-white" : ""}`}
     >
       →
     </span>

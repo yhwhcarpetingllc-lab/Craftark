@@ -95,7 +95,7 @@ export default function SupplyInstallPage() {
         />
 
         {/* Options */}
-        <section id="options" className="scroll-mt-6 bg-stone pt-[124px] pb-[121px]">
+        <section id="options" className="scroll-mt-6 bg-stone pt-18 lg:pt-[124px] pb-18 lg:pb-[121px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Get your price"
@@ -107,7 +107,7 @@ export default function SupplyInstallPage() {
                 <Link
                   key={o.title}
                   href={ESTIMATE_HREF}
-                  className="group flex items-center justify-between gap-6 rounded-[4px] border border-line bg-white px-[35px] py-[35px] transition-colors hover:border-forest"
+                  className="group flex items-center justify-between gap-6 rounded-[4px] border border-line bg-white p-6 transition-colors sm:p-[35px] hover:border-forest"
                 >
                   <span>
                     <span className="block text-[12px] leading-[18.6px] font-semibold tracking-[1.4px] text-forest uppercase">{o.eyebrow}</span>
@@ -122,7 +122,7 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* Why buy through us */}
-        <section className="pt-[124px] pb-[120px]">
+        <section className="pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Why buy through us"
@@ -130,13 +130,13 @@ export default function SupplyInstallPage() {
               intro="Buying the floor from the same team that installs it saves you money, trips to the store, and the risk of ordering the wrong thing."
               action={<ArrowButton href={ESTIMATE_HREF}>Supply + Install Quote</ArrowButton>}
             />
-            <ul className="mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 lg:mt-[57px] grid gap-[14px] sm:grid-cols-2 lg:grid-cols-4">
               {reasons.map((r) => (
-                <li key={r.title} className="hover-card min-h-[227px] rounded-[4px] bg-white p-[26px]">
-                  <span className="grid size-[46px] place-items-center rounded-[3px] bg-ink text-sage">
+                <li key={r.title} className="hover-card rounded-[4px] bg-white p-5 max-sm:flex max-sm:gap-4 sm:min-h-[227px] sm:p-[26px]">
+                  <span className="grid size-[46px] shrink-0 place-items-center rounded-[3px] bg-ink text-sage">
                     <Icon name={r.icon} size={22} />
                   </span>
-                  <h3 className="mt-5 text-[20px] leading-[31px] font-bold tracking-[-0.2px]">{r.title}</h3>
+                  <h3 className="text-[20px] leading-[31px] font-bold tracking-[-0.2px] sm:mt-5">{r.title}</h3>
                   <p className="mt-1.5 text-[15px] leading-[23.3px] text-muted">{r.text}</p>
                 </li>
               ))}
@@ -145,7 +145,7 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* Every budget */}
-        <section className="bg-ink pt-[124px] pb-[120px]">
+        <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               tone="dark"
@@ -165,14 +165,39 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* Side by side */}
-        <section className="pt-[124px] pb-[120px]">
+        <section className="pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Side by side"
               title={"Buying it yourself vs.\nbuying it through us."}
               intro="The installation is the same. The difference is what you pay for the floor, what you can choose from, and who handles it."
             />
-            <div className="mt-[57px] overflow-x-auto rounded-[4px] bg-white">
+            {/* Phones: one card per comparison row instead of a sideways-scrolling table */}
+            <ul className="mt-10 flex flex-col gap-2.5 md:hidden">
+              {comparison.map(([label, own, ours]) => (
+                <li key={label} className="overflow-hidden rounded-[4px] bg-white">
+                  <p className="px-5 pt-4 text-[12px] leading-[18.6px] font-semibold tracking-[1.4px] text-muted uppercase">{label}</p>
+                  <dl className="grid grid-cols-2 gap-px pt-3">
+                    <div className="px-5 pb-4">
+                      <dt className="text-[12px] leading-[18px] font-semibold text-muted">Installation only</dt>
+                      <dd className="mt-1 text-[15px] leading-[22px]">{own}</dd>
+                    </div>
+                    <div className="border-l-2 border-sage bg-[#f5f9e9] px-4 pb-4">
+                      <dt className="text-[12px] leading-[18px] font-semibold text-forest">Supply &amp; install</dt>
+                      <dd className="mt-1 text-[15px] leading-[22px] font-semibold">{ours}</dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+              <li className="mt-2 flex flex-col gap-2.5">
+                <ArrowButton href={ESTIMATE_HREF}>Supply + Install Quote</ArrowButton>
+                <ArrowButton href={ESTIMATE_HREF} variant="outline">
+                  Get My Price
+                </ArrowButton>
+              </li>
+            </ul>
+
+            <div className="mt-10 hidden overflow-x-auto rounded-[4px] bg-white md:block lg:mt-[57px]">
               <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead>
                   <tr>
@@ -222,7 +247,7 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* How supply works */}
-        <section className="bg-ink pt-[124px] pb-[120px]">
+        <section className="bg-ink pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               tone="dark"
@@ -235,7 +260,7 @@ export default function SupplyInstallPage() {
                 </ArrowButton>
               }
             />
-            <ol className="mt-[34px] grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mobile-rail mt-[34px] grid gap-x-4 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((s, i) => (
                 <li key={s.title}>
                   <div className="relative aspect-[290/218] overflow-hidden rounded-[4px] bg-forest-2">
@@ -247,7 +272,7 @@ export default function SupplyInstallPage() {
                       className="object-cover"
                     />
                   </div>
-                  <p className="mt-[33px] inline-block rounded-[3px] bg-sage px-2.5 py-[5px] text-[12px] leading-[18.6px] font-semibold tracking-[1px] text-ink">
+                  <p className="mt-5 inline-block rounded-[3px] bg-sage sm:mt-[33px] px-2.5 py-[5px] text-[12px] leading-[18.6px] font-semibold tracking-[1px] text-ink">
                     Step 0{i + 1}
                   </p>
                   <h3 className="mt-[11px] text-[22px] leading-[23px] font-bold tracking-[-0.5px] text-white">{s.title}</h3>
@@ -259,14 +284,14 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* Materials */}
-        <section className="bg-stone pt-[124px] pb-[120px]">
+        <section className="bg-stone pt-18 lg:pt-[124px] pb-18 lg:pb-[120px]">
           <div className="wrap">
             <SectionHeader
               eyebrow="Materials we can supply"
               title={"Options for every\nspace and budget."}
               intro="Exclusive and name-brand lines at discounted trade pricing. We recommend by traffic, moisture, and maintenance, not just looks."
             />
-            <ul className="mt-[46px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mobile-rail mt-10 grid gap-[18px] sm:grid-cols-2 lg:mt-[46px] lg:grid-cols-3">
               {materials.map((m) => (
                 <li key={m.title} className="hover-card rounded-[4px] bg-white p-2.5 pb-6">
                   <div className="relative aspect-[371/278] overflow-hidden rounded-[4px] bg-placeholder">
@@ -296,7 +321,7 @@ export default function SupplyInstallPage() {
         </section>
 
         {/* FAQ */}
-        <section className="pt-[86px] pb-[120px]">
+        <section className="pt-16 lg:pt-[86px] pb-18 lg:pb-[120px]">
           <div className="wrap grid gap-12 lg:grid-cols-[1fr_682px] lg:gap-10">
             <div>
               <Eyebrow>Supply questions</Eyebrow>
