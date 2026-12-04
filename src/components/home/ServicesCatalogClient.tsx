@@ -1,27 +1,37 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { services, type ServiceCategory } from "@/lib/services";
+import type { Service, ServiceCategory } from "@/lib/services";
 import { ESTIMATE_HREF, serviceHref } from "@/lib/site";
 import type { RichText as RichTextValue } from "@/lib/service-pages";
 import { RichText } from "../RichText";
 import { ArrowChip, Eyebrow } from "../ui";
 
-const filters: { label: string; value: ServiceCategory | "all" }[] = [
-  { label: "All services", value: "all" },
-  { label: "Flooring", value: "flooring" },
-  { label: "Renovation", value: "renovation" },
-];
+export type CatalogLabels = { filterLabel: string; all: string; flooring: string; renovation: string; requestEstimate: string };
 
-type CatalogProps = { id?: string; eyebrow: string; title: RichTextValue; intro: string; className?: string };
+export type CatalogProps = {
+  id?: string;
+  eyebrow: string;
+  title: RichTextValue;
+  intro: string;
+  className?: string;
+  /** Already in the page's language, in catalog order. */
+  services: Service[];
+  labels: CatalogLabels;
+};
 
 /** Filterable grid of all services (home page and /services). */
-export function ServicesCatalog({ id, eyebrow, title, intro, className = "pt-20 pb-[120px]" }: CatalogProps) {
+export function ServicesCatalogClient({ id, eyebrow, title, intro, className = "pt-20 pb-[120px]", services, labels }: CatalogProps) {
+  const filters: { label: string; value: ServiceCategory | "all" }[] = [
+    { label: labels.all, value: "all" },
+    { label: labels.flooring, value: "flooring" },
+    { label: labels.renovation, value: "renovation" },
+  ];
   const [filter, setFilter] = useState<ServiceCategory | "all">("all");
   const grid = useRef<HTMLUListElement>(null);
   const tabs = useRef<HTMLDivElement>(null);
@@ -116,7 +126,7 @@ export function ServicesCatalog({ id, eyebrow, title, intro, className = "pt-20 
           <div
             ref={tabs}
             role="tablist"
-            aria-label="Filter services"
+            aria-label={labels.filterLabel}
             className="relative inline-flex self-start rounded-[4px] max-sm:flex max-sm:w-full border border-line bg-white p-[5px] lg:mb-[66px] lg:self-auto"
           >
             <span
@@ -171,7 +181,7 @@ export function ServicesCatalog({ id, eyebrow, title, intro, className = "pt-20 
                   href={s.cta?.href ?? ESTIMATE_HREF}
                   className="group relative z-[2] mt-auto inline-flex items-center gap-2.5 self-start pt-6 text-[15px] font-semibold text-text hover:text-forest"
                 >
-                  {s.cta?.label ?? "Request an estimate"}
+                  {s.cta?.label ?? labels.requestEstimate}
                   <ArrowChip className="size-6 bg-text text-[12px] text-white" />
                 </Link>
               </div>
@@ -183,13 +193,3 @@ export function ServicesCatalog({ id, eyebrow, title, intro, className = "pt-20 
   );
 }
 
-export function Services() {
-  return (
-    <ServicesCatalog
-      id="services"
-      eyebrow="Our services"
-      title={"Every floor, done\nwith precision."}
-      intro="Installation is our core. Each service starts with the right preparation and ends with a walkthrough."
-    />
-  );
-}

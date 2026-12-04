@@ -715,7 +715,7 @@ export const servicePages: ServicePage[] = [
       ]
     },
     "final": {
-      "title": "Ready to start your carpet tile installation project?",
+      "title": "Ready to start\nyour carpet\ninstallation project?",
       "text": "Send us the space, a few photos, and your timeline. We’ll come back with a clear, written estimate."
     }
   },
@@ -887,7 +887,7 @@ export const servicePages: ServicePage[] = [
       ]
     },
     "final": {
-      "title": "Ready to start your carpet tile installation project?",
+      "title": "Ready to start\nyour carpet tile\ninstallation project?",
       "text": "Send us the space, a few photos, and your timeline. We’ll come back with a clear, written estimate."
     }
   },

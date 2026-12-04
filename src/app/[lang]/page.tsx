@@ -16,6 +16,13 @@ import { ServiceArea } from "@/components/home/ServiceArea";
 import { Services } from "@/components/home/Services";
 import { WhyUs } from "@/components/home/WhyUs";
 import { Nav } from "@/components/Nav";
+import { getContent } from "@/i18n/server";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata() {
+  const { locale, c } = await getContent();
+  return pageMetadata({ locale, title: c.home.meta.title, description: c.common.meta.homeDescription, path: "/" });
+}
 
 export default function Home() {
   return (

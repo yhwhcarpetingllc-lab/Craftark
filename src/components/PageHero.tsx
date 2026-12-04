@@ -1,7 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
+import { localePath } from "@/i18n/config";
+import { getLocale } from "@/i18n/server";
 import type { ReactNode } from "react";
 import type { RichText as RichTextValue } from "@/lib/service-pages";
+import { breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 import { RichText } from "./RichText";
 import { Icon } from "./Icon";
 import { CountUp } from "./motion/CountUp";
@@ -10,8 +13,10 @@ import { ArrowButton, Eyebrow } from "./ui";
 type Crumb = { label: string; href?: string };
 
 type PageHeroProps = {
+  /** The page's own path, used as the last breadcrumb in the structured data. */
+  path: string;
   image: string;
-  imageAlt?: string;
+  imageAlt: string;
   crumbs: Crumb[];
   eyebrow: string;
   title: RichTextValue;
@@ -23,9 +28,12 @@ type PageHeroProps = {
 };
 
 /** Dark photo header shared by every inner page (Figma: section.phero). */
-export function PageHero({ image, imageAlt = "", crumbs, eyebrow, title, lede, cta, stats, checks }: PageHeroProps) {
+export async function PageHero({ path, image, imageAlt, crumbs, eyebrow, title, lede, cta, stats, checks }: PageHeroProps) {
+  const locale = await getLocale();
+  const jsonCrumbs = crumbs.map((c) => ({ ...c, href: c.href && localePath(locale, c.href) }));
   return (
     <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-forest-2">
+      <JsonLd data={breadcrumbJsonLd(jsonCrumbs, localePath(locale, path))} />
       <div data-hero-media className="absolute inset-0 -z-10 overflow-hidden">
         <div data-hero-parallax className="absolute -inset-[6%]">
           <Image src={image} alt={imageAlt} fill preload sizes="100vw" className="object-cover" />

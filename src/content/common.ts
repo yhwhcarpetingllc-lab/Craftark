@@ -1,0 +1,183 @@
+/**
+ * Shared interface copy (English source). Translations live in src/i18n/translations/<locale>.
+ * Placeholders in braces, like {phone}, are filled in by fmt().
+ */
+export const common = {
+  brandTagline: "Built on faith. Finished with precision.",
+  preloader: "Built on faith",
+  homeLabel: "YHWH TRUERISE home",
+
+  nav: {
+    services: "Services",
+    supplyInstall: "Supply & Install",
+    commercial: "Commercial",
+    ourWork: "Our Work",
+    about: "About",
+    ctaHome: "Get my Installation Quote",
+    cta: "Request an Estimate",
+    mobileCtaHome: "Get my Installation Quote",
+    mobileCta: "Get a Free Estimate",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    orCall: "Or call",
+    call: "Call {phone}",
+    mainLabel: "Main",
+    mobileLabel: "Mobile",
+  },
+
+  language: {
+    label: "Language",
+    choose: "Choose your language",
+    current: "Current language: {language}. Change language",
+    names: { en: "English", es: "Spanish", pt: "Portuguese", ru: "Russian", uk: "Ukrainian" },
+  },
+
+  buttons: {
+    requestEstimate: "Request an Estimate",
+    requestEstimateLower: "Request an estimate",
+    getFreeEstimate: "Get a Free Estimate",
+    callPhone: "Call {phone}",
+    allFaqs: "All FAQs",
+    askAboutProject: "Ask About Your Project",
+    startProject: "Start Your Project",
+    supplyInstallQuote: "Supply + Install Quote",
+    getMyInstallationPrice: "Get My Installation Price",
+    requestCommercialEstimate: "Request a Commercial Estimate",
+    allServices: "All Services",
+    fullProcess: "Full Process",
+    seeOurProcess: "See Our Process",
+    needMaterialToo: "Need the Material Too?",
+    viewService: "View service",
+    seeService: "See {service} →",
+  },
+
+  crumbs: { home: "Home", services: "Services" },
+
+  footer: {
+    intro: "Professional flooring installation, removal, and repair in New Jersey, New York, and Pennsylvania.",
+    servicesTitle: "Services",
+    companyTitle: "Company",
+    contactTitle: "Contact",
+    services: {
+      hardwood: "Hardwood",
+      lvp: "Luxury vinyl plank",
+      tile: "Tile",
+      carpet: "Carpet & carpet tile",
+      epoxy: "Epoxy",
+      remodeling: "Remodeling",
+      all: "All services",
+    },
+    company: {
+      about: "About us",
+      work: "Our work",
+      supply: "Supply & install",
+      commercial: "Commercial",
+      process: "Process",
+      faq: "FAQ",
+    },
+    location: "New Jersey, USA",
+    requestEstimate: "Request an estimate",
+    rights: "© 2026 YHWH TRUERISE. All rights reserved.",
+    privacy: "Privacy Policy",
+    terms: "Terms",
+  },
+
+  finalCta: {
+    title: "Have a flooring project coming up?",
+    text: "Send us the details and a few photos. We’ll come back with a clear scope and estimate.",
+  },
+
+  faq: {
+    fallbackBefore: "It depends on your space and project.",
+    fallbackLink: "Send us your project details",
+    fallbackAfter: "and we’ll answer it with your estimate.",
+  },
+
+  beforeAfter: {
+    before: "Before",
+    after: "After",
+    beforeAlt: "{alt}, before",
+    afterAlt: "{alt}, after",
+    drag: "Drag to compare before and after",
+  },
+
+  stepLabel: "Step {n}",
+  stepBadge: "Step 0{n}",
+  stepAlt: "Step {n}: {title}",
+
+  notFound: {
+    metaTitle: "Page Not Found | YHWH TRUERISE",
+    eyebrow: "Error 404",
+    titleStart: "This page ",
+    titleAccent: "doesn’t exist.",
+    text: "The link may be old or mistyped. Start from one of our services below, or send us your project details.",
+    home: "Back to Home",
+    services: "Our services",
+  },
+
+  meta: {
+    defaultTitle: "YHWH TRUERISE | Flooring Installation in NJ, NY & PA",
+    homeDescription:
+      "Flooring installation, removal, and repair in NJ, NY & PA for homeowners, property managers, and contractors. Install only, or supply & install.",
+    businessDescription:
+      "Flooring installation, removal, and repair for homeowners, property managers, and contractors in New Jersey, New York, and Pennsylvania.",
+    manifestName: "YHWH TRUERISE Flooring",
+  },
+
+  og: {
+    states: "New Jersey · New York · Pennsylvania",
+    freeEstimate: "Free written estimate",
+    homeEyebrow: "Flooring installation",
+    homeTitle: "We don’t just install floors. We keep projects moving.",
+    homeAlt: "YHWH TRUERISE: flooring installation in NJ, NY & PA",
+    serviceEyebrow: "Service · NJ · NY · PA",
+    serviceAlt: "YHWH TRUERISE flooring service in NJ, NY & PA",
+    servicesFallback: "Flooring services",
+  },
+
+  form: {
+    eyebrow: "Request an estimate",
+    title: "Tell us about your project.",
+    intro: "The more we know, the more accurate your estimate. Photos and plans help.",
+    checks: ["Free estimate, no obligation", "Scope, materials, and dates in writing", "Install only or supply & install"],
+    preferTalk: "Prefer to talk?",
+    whatsapp: "Call or text on WhatsApp",
+    location: "New Jersey",
+    thanksTitle: "Thanks, we got your request.",
+    thanksText: "We’ll review your project and come back with a clear scope and estimate.",
+    honeypot: "Website",
+    roleLegend: "I am a",
+    roles: ["Property manager", "General contractor", "Homeowner", "Business owner"],
+    needLegend: "I need",
+    needs: ["Installation only", "Supply & install", "Not sure yet"],
+    service: "Service",
+    serviceDefault: "Installation",
+    property: "Property type",
+    propertyTypes: ["House", "Apartment / condo", "Multifamily", "Office", "Retail", "Other"],
+    area: "Approx. area (sq ft)",
+    areaPlaceholder: "e.g. 850",
+    zip: "Project ZIP code",
+    zipPlaceholder: "e.g. 07030",
+    budget: "Budget range",
+    budgets: ["Not sure yet", "Under $5,000", "$5,000 – $15,000", "$15,000 – $50,000", "$50,000+"],
+    details: "Project details",
+    detailsPlaceholder: "Rooms or units, current floor, timeline, anything we should know",
+    files: "Photos or plans (optional)",
+    filesHint: "Up to {max} files. Photos are resized automatically before sending.",
+    filesTooMany: "{count} files selected. Please choose up to {max}.",
+    name: "Name",
+    phone: "Phone",
+    email: "Email",
+    privacy: "We use your details only to prepare your estimate.",
+    send: "Send My Request",
+    sending: "Sending…",
+    call: "Call {phone}",
+    errors: {
+      too_many_files: "Please attach up to {max} files.",
+      files_too_large: "Those files are too large to send together. Try fewer photos, or email them to us.",
+      file_type: "Photos (JPG, PNG, HEIC) and PDF plans only, please.",
+      missing_fields: "Please add your name, phone, and a valid email.",
+      generic: "We couldn’t send your request just now. Please try again, or call us.",
+    },
+  },
+};

@@ -1,22 +1,48 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/i18n/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { splitLocale } from "@/i18n/config";
 import { contact, ESTIMATE_HREF, navLinks } from "@/lib/site";
+import { LanguageSwitcher, type LanguageSwitcherLabels } from "./LanguageSwitcher";
 import { getLenis } from "./motion/MotionProvider";
 import { ArrowButton } from "./ui";
 
-export function Nav() {
+export type NavLabels = {
+  links: Record<(typeof navLinks)[number]["key"], string>;
+  ctaHome: string;
+  cta: string;
+  mobileCtaHome: string;
+  mobileCta: string;
+  openMenu: string;
+  closeMenu: string;
+  orCall: string;
+  call: string;
+  mainLabel: string;
+  mobileLabel: string;
+  homeLabel: string;
+  language: LanguageSwitcherLabels;
+};
+
+/**
+ * `roomy`: the desktop menu needs more width in this language, so it switches from the
+ * hamburger at xl (1280px) instead of lg (1024px).
+ */
+export function NavClient({ labels, roomy }: { labels: NavLabels; roomy: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const ctaLabel = isHome ? "Get my Installation Quote" : "Request an Estimate";
-  const isCurrent = (href: string) => !href.includes("#") && (pathname === href || pathname.startsWith(href + "/"));
+  const { path } = splitLocale(usePathname());
+  const isHome = path === "/";
+  const ctaLabel = isHome ? labels.ctaHome : labels.cta;
+  const isCurrent = (href: string) => !href.includes("#") && (path === href || path.startsWith(href + "/"));
+
+  // Static class sets so Tailwind can see them
+  const desk = roomy ? "hidden xl:flex" : "hidden lg:flex";
+  const mobileOnly = roomy ? "xl:hidden" : "lg:hidden";
 
   // Solid background once the page scrolls; hide while scrolling down, reveal on the way up
   useEffect(() => {
@@ -62,74 +88,80 @@ export function Nav() {
     <div
       aria-hidden
       onClick={() => setOpen(false)}
-      className={`fixed inset-0 z-30 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      className={`fixed inset-0 z-30 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-500 ${mobileOnly} ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
     />
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[translate,background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out)] ${
         scrolled || open ? "bg-ink/88 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur-md" : "bg-transparent"
       } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
     >
-      <div className={`wrap flex items-center justify-between gap-6 transition-[height] duration-500 ${scrolled ? "h-[68px]" : "h-[76px]"}`}>
-        <Link href="/" aria-label="YHWH TRUERISE home" data-nav-in className="shrink-0">
-          <Image src="/icons/logo.svg" alt="YHWH TRUERISE" width={150} height={29} preload />
+      <div className={`wrap flex items-center justify-between gap-4 transition-[height] duration-500 sm:gap-6 ${scrolled ? "h-[68px]" : "h-[76px]"}`}>
+        <Link href="/" aria-label={labels.homeLabel} data-nav-in className="shrink-0">
+          <Image src="/icons/logo.svg" alt="YHWH TRUERISE" width={150} height={29} preload className="max-[359px]:w-[124px]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
-          <ul className="flex items-center gap-[30px]">
+        <nav aria-label={labels.mainLabel} className={`${desk} items-center gap-8 xl:gap-10`}>
+          <ul className="flex items-center gap-6 xl:gap-[30px]">
             {navLinks.map((l) => (
-              <li key={l.label} data-nav-in>
+              <li key={l.key} data-nav-in>
                 <Link
                   href={l.href}
                   aria-current={isCurrent(l.href) ? "page" : undefined}
-                  className={`relative py-1 text-[15px] font-medium transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-sage after:transition-transform after:duration-500 after:ease-[var(--ease-out)] ${
+                  className={`relative py-1 text-[15px] font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-sage after:transition-transform after:duration-500 after:ease-[var(--ease-out)] ${
                     isCurrent(l.href) ? "text-sage after:scale-x-100" : "text-white/90 after:scale-x-0 hover:text-white hover:after:scale-x-100"
                   }`}
                 >
-                  {l.label}
+                  {labels.links[l.key]}
                 </Link>
               </li>
             ))}
           </ul>
-          <div data-nav-in>
+          <div data-nav-in className="flex items-center gap-3">
+            <LanguageSwitcher labels={labels.language} />
             <ArrowButton href={ESTIMATE_HREF} variant="sage" size="sm">
               {ctaLabel}
             </ArrowButton>
           </div>
         </nav>
 
-        <button
-          type="button"
-          className="grid size-11 place-items-center rounded-[4px] border border-white/30 text-white lg:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-            {open ? <path d="M4 4l12 12M16 4L4 16" /> : <path d="M2 5h16M2 10h16M2 15h16" />}
-          </svg>
-        </button>
+        <div className={`flex items-center gap-2 ${mobileOnly}`}>
+          <div data-nav-in>
+            <LanguageSwitcher labels={labels.language} />
+          </div>
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-[4px] border border-white/30 text-white"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? labels.closeMenu : labels.openMenu}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              {open ? <path d="M4 4l12 12M16 4L4 16" /> : <path d="M2 5h16M2 10h16M2 15h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div
         id="mobile-menu"
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out)] lg:hidden ${
+        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[var(--ease-out)] ${mobileOnly} ${
           open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
         inert={!open}
       >
         <div className="overflow-hidden">
-          <nav aria-label="Mobile" className="wrap pb-5">
+          <nav aria-label={labels.mobileLabel} className="wrap pb-5">
             <ul className="flex flex-col">
               {navLinks.map((l) => (
-                <li key={l.label} className="border-b border-line-dark last:border-0">
+                <li key={l.key} className="border-b border-line-dark last:border-0">
                   <Link
                     href={l.href}
                     tabIndex={open ? undefined : -1}
                     onClick={() => setOpen(false)}
                     className={`block py-3 text-[16px] font-medium ${isCurrent(l.href) ? "text-sage" : "text-white"}`}
                   >
-                    {l.label}
+                    {labels.links[l.key]}
                   </Link>
                 </li>
               ))}
@@ -139,14 +171,20 @@ export function Nav() {
                 {ctaLabel}
               </ArrowButton>
             </div>
-            <a href={contact.phoneHref} className="mt-3 flex h-11 items-center justify-center gap-2 text-[15px] font-medium text-white/85">
-              Or call <span className="font-semibold text-white">{contact.phone}</span>
-            </a>
+            <p className="mt-3 flex min-h-11 flex-wrap items-center justify-center gap-x-2 text-[15px] font-medium text-white/85">
+              <a href={contact.phoneHref} className="flex min-h-11 items-center gap-2">
+                {labels.orCall} <span className="font-semibold whitespace-nowrap text-white">{contact.phone}</span>
+              </a>
+              <span aria-hidden>·</span>
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center font-semibold text-sage">
+                WhatsApp
+              </a>
+            </p>
           </nav>
         </div>
       </div>
     </header>
-    <MobileCtaBar hidden={open} label={isHome ? "Get my Installation Quote" : "Get a Free Estimate"} />
+    <MobileCtaBar hidden={open} label={isHome ? labels.mobileCtaHome : labels.mobileCta} callLabel={labels.call} />
     </>
   );
 }
@@ -156,7 +194,7 @@ export function Nav() {
  * Appears once the hero is scrolled past and steps aside while the estimate form, the closing CTA,
  * or the footer is on screen, so it never covers the content it points to.
  */
-function MobileCtaBar({ hidden, label }: { hidden: boolean; label: string }) {
+function MobileCtaBar({ hidden, label, callLabel }: { hidden: boolean; label: string; callLabel: string }) {
   const [pastHero, setPastHero] = useState(false);
   const [blocked, setBlocked] = useState(false);
 
@@ -190,7 +228,7 @@ function MobileCtaBar({ hidden, label }: { hidden: boolean; label: string }) {
       <div className="flex gap-2.5">
         <a
           href={contact.phoneHref}
-          aria-label={`Call ${contact.phone}`}
+          aria-label={callLabel}
           className="grid size-[50px] shrink-0 place-items-center rounded-[4px] border border-white/35 bg-white/8 text-white"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

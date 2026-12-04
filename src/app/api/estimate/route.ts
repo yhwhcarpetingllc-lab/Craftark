@@ -6,6 +6,7 @@
  */
 
 import { MAX_FILES, MAX_TOTAL_BYTES } from "@/lib/estimate";
+import { defaultLocale, isLocale, localeInfo } from "@/i18n/config";
 
 const TEXT_FIELDS = {
   role: 60,
@@ -50,6 +51,11 @@ export async function POST(request: Request) {
   for (const [key, max] of Object.entries(TEXT_FIELDS)) {
     data[key] = String(form.get(key) ?? "").trim().slice(0, max);
   }
+  // The language the form was filled in, written for the sheet as "Spanish (ES)"
+  const locale = String(form.get("locale") ?? "");
+  const info = localeInfo[isLocale(locale) ? locale : defaultLocale];
+  data.language = `${info.english} (${info.badge})`;
+
   if (!data.name || !data.phone || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return fail(400, "missing_fields");
   }

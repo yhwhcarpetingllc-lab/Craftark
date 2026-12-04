@@ -1,27 +1,19 @@
 import Image from "next/image";
+import { getContent } from "@/i18n/server";
 import { ESTIMATE_HREF } from "@/lib/site";
 import type { RichText as RichTextValue } from "@/lib/service-pages";
 import { RichText } from "../RichText";
 import { ArrowButton, Eyebrow } from "../ui";
 
-const rows = [
-  ["Instant installation price online", "Call and wait for a price"],
-  ["Free measurement and a written, itemized estimate", "A verbal number"],
-  ["Same-day / next-day installation available", "Weeks of waiting"],
-  ["Exclusive materials at discounted trade pricing", "Retail prices, or install only"],
-  ["Options for every budget, side by side", "One option, take it or leave it"],
-  ["Subfloor checked and prepped before we install", "Prep skipped to save time"],
-  ["One point of contact from estimate to walkthrough", "A different person every call"],
-  ["Final walkthrough with before-and-after photos", "Done when the truck leaves"],
-];
-
 type ComparisonProps = { eyebrow?: string; title?: RichTextValue; intro?: string };
 
-export function Comparison({
-  eyebrow = "Why us and not others",
-  title = "The difference is\nin how we work.",
-  intro = "Plenty of crews can put a floor down. Here’s what you get with YHWH TRUERISE that you usually don’t.",
-}: ComparisonProps) {
+export async function Comparison(copy: ComparisonProps) {
+  const { c } = await getContent();
+  const t = c.home.comparison;
+  const eyebrow = copy.eyebrow ?? t.eyebrow;
+  const title = copy.title ?? t.title;
+  const intro = copy.intro ?? t.intro;
+  const rows = t.rows;
   return (
     <section className="bg-ink pt-18 lg:pt-[120px] pb-18 lg:pb-[120px]">
       <div className="wrap">
@@ -36,7 +28,7 @@ export function Comparison({
             </p>
           </div>
           <ArrowButton href={ESTIMATE_HREF} variant="sage" className="self-start lg:mb-[56px] lg:self-auto">
-            Request an Estimate
+            {c.common.buttons.requestEstimate}
           </ArrowButton>
         </div>
 
@@ -47,14 +39,14 @@ export function Comparison({
               <p className="text-[16.5px] leading-[24px] font-semibold text-white">{feature}</p>
               <p className="mt-3 flex items-center gap-2.5 text-[14px] leading-[21px] font-semibold text-sage">
                 <Image src="/icons/check.svg" alt="" width={16} height={16} />
-                YHWH TRUERISE: included
+                {t.includedMobile}
               </p>
               <p className="mt-1.5 flex items-start gap-2.5 text-[14px] leading-[21px] text-muted-dark">
                 <span aria-hidden className="grid size-4 shrink-0 translate-y-[2px] place-items-center rounded-[3px] bg-forest-2 text-[11px] leading-none">
                   ×
                 </span>
                 <span>
-                  <span className="sr-only">Other companies: </span>
+                  <span className="sr-only">{t.othersShort}</span>
                   {others}
                 </span>
               </p>
@@ -67,13 +59,13 @@ export function Comparison({
             <thead>
               <tr className="text-[13px] leading-5 font-semibold tracking-[1.3px] uppercase">
                 <th scope="col" className="w-[46%] bg-forest-2 px-[22px] py-[18px] text-muted-dark">
-                  What you get
+                  {t.whatYouGet}
                 </th>
                 <th scope="col" className="w-[22%] bg-sage px-[22px] py-[18px] text-ink">
                   YHWH TRUERISE
                 </th>
                 <th scope="col" className="bg-forest-2 px-[22px] py-[18px] text-muted-dark">
-                  Other flooring companies
+                  {t.others}
                 </th>
               </tr>
             </thead>
@@ -86,7 +78,7 @@ export function Comparison({
                   <td className="bg-[rgba(183,237,62,0.07)] px-[22px] py-[18px]">
                     <span className="flex items-center gap-2.5 text-[16px] leading-[24.8px] font-semibold text-white">
                       <Image src="/icons/check.svg" alt="" width={18} height={18} />
-                      Included
+                      {t.included}
                     </span>
                   </td>
                   <td className="px-[22px] py-[18px] text-[16px] leading-[24.8px] text-muted-dark">{others}</td>

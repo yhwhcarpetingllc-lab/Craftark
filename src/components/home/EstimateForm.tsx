@@ -1,34 +1,42 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { getLenis } from "../motion/MotionProvider";
 import { MAX_FILES, MAX_TOTAL_BYTES } from "@/lib/estimate";
-import { services } from "@/lib/services";
+import type { common } from "@/content/common";
+import { fmt } from "@/i18n/text";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { contact } from "@/lib/site";
 import { ArrowButton, CheckItem, Eyebrow } from "../ui";
 
-const roles = ["Property manager", "General contractor", "Homeowner", "Business owner"];
-const needs = ["Installation only", "Supply & install", "Not sure yet"];
-const propertyTypes = ["House", "Apartment / condo", "Multifamily", "Office", "Retail", "Other"];
-// Budget ranges are a suggestion; the Figma file only shows "Not sure yet".
-const budgets = ["Not sure yet", "Under $5,000", "$5,000 – $15,000", "$15,000 – $50,000", "$50,000+"];
+type Option = { value: string; label: string };
+
+/** Form copy in the page's language; option values stay in English so the Google Sheet reads the same in every language. */
+export type EstimateCopy = Omit<typeof common.form, "roles" | "needs" | "propertyTypes" | "budgets"> & {
+  roles: Option[];
+  needs: Option[];
+  propertyTypes: Option[];
+  budgets: Option[];
+  services: Option[];
+};
 
 const field =
   "h-[47px] w-full rounded-[3px] border border-line bg-cream px-[15px] text-[16px] text-ink placeholder:text-[#8c8c8c] focus:border-forest focus:outline-none";
 const label = "mb-[5px] block text-[13px] leading-[20.1px] font-semibold";
 const groupLabel = "mb-2.5 block text-[13px] leading-[20.1px] font-semibold tracking-[1px] text-muted uppercase";
 
-function ChipGroup({ name, legend, options }: { name: string; legend: string; options: string[] }) {
+function ChipGroup({ name, legend, options }: { name: string; legend: string; options: Option[] }) {
   return (
     <fieldset>
       <legend className={groupLabel}>{legend}</legend>
       <div className="flex flex-wrap gap-2.5">
         {options.map((o) => (
           <label
-            key={o}
+            key={o.value}
             className="flex cursor-pointer items-center gap-2 rounded-[3px] border border-line px-[15px] py-[10px] text-[15px] leading-[23.2px] font-medium transition-colors hover:border-forest has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-forest"
           >
-            <input type="radio" name={name} value={o} className="sr-only" />
-            {o}
+            <input type="radio" name={name} value={o.value} className="sr-only" />
+            {o.label}
           </label>
         ))}
       </div>
@@ -66,20 +74,15 @@ async function shrinkImage(file: File): Promise<File> {
   }
 }
 
-const errorText: Record<string, string> = {
-  too_many_files: `Please attach up to ${MAX_FILES} files.`,
-  files_too_large: "Those files are too large to send together. Try fewer photos, or email them to us.",
-  file_type: "Photos (JPG, PNG, HEIC) and PDF plans only, please.",
-  missing_fields: "Please add your name, phone, and a valid email.",
-};
-
-export function EstimateRequest() {
+export function EstimateForm({ copy: t }: { copy: EstimateCopy }) {
+  const locale = useLocale();
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const [fileCount, setFileCount] = useState(0);
 
   function showError(code: string) {
-    setError(errorText[code] ?? "We couldn’t send your request just now. Please try again, or call us.");
+    const messages: Record<string, string> = t.errors;
+    setError(fmt(messages[code] ?? t.errors.generic, { max: MAX_FILES }));
     setStatus("error");
   }
 
@@ -97,6 +100,7 @@ export function EstimateRequest() {
     body.delete("files");
     files.forEach((f) => body.append("files", f, f.name));
     body.set("page", window.location.pathname);
+    body.set("locale", locale);
 
     try {
       const res = await fetch("/api/estimate", { method: "POST", body });
@@ -109,100 +113,129 @@ export function EstimateRequest() {
   }
 
   const sending = status === "sending";
+  const card = useRef<HTMLDivElement>(null);
+
+  // The thank-you message is much shorter than the form, so the page shrinks under the visitor.
+  // Bring the message into view instead of leaving them looking at the footer.
+  useEffect(() => {
+    if (status !== "sent" || !card.current) return;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(card.current, { offset: -96, duration: 1 });
+    else card.current.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [status]);
 
   return (
     <section id="estimate" className="scroll-mt-6 pt-18 lg:pt-[102px] pb-18 lg:pb-[103px]">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_653px] lg:gap-14">
-        <div>
-          <Eyebrow>Request an estimate</Eyebrow>
-          <h2 className="h-section-sm mt-4 max-w-[330px]">Tell us about your project.</h2>
+        {/* Sticks beside the long form on desktop until the section ends */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>{t.eyebrow}</Eyebrow>
+          <h2 className="h-section-sm mt-4 max-w-[480px] text-balance">{t.title}</h2>
           <p className="mt-4 max-w-[398px] text-[17px] leading-[26.4px] text-muted">
-            The more we know, the more accurate your estimate. Photos and plans help.
+            {t.intro}
           </p>
           <ul className="mt-6 flex flex-col gap-3 text-[17px] leading-[27px]">
-            <CheckItem tone="dark">Free estimate, no obligation</CheckItem>
-            <CheckItem tone="dark">Scope, materials, and dates in writing</CheckItem>
-            <CheckItem tone="dark">Install only or supply &amp; install</CheckItem>
+            {t.checks.map((item) => (
+              <CheckItem key={item} tone="dark">
+                {item}
+              </CheckItem>
+            ))}
           </ul>
           <div className="mt-[30px] max-w-[483px] rounded-[4px] bg-white px-[22px] py-[19px]">
-            <p className="text-[15px] leading-6 text-muted">Prefer to talk?</p>
-            <a href={contact.phoneHref} className="mt-1 block text-[20px] leading-[31px] font-bold hover:text-forest">
-              {contact.phone}
-            </a>
+            <p className="text-[15px] leading-6 text-muted">{t.preferTalk}</p>
+            <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <a href={contact.phoneHref} className="text-[20px] leading-[31px] font-bold hover:text-forest">
+                {contact.phone}
+              </a>
+              <a
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[15px] leading-6 font-semibold text-forest underline-offset-4 hover:underline"
+              >
+                {t.whatsapp}
+              </a>
+            </p>
             <p className="mt-1 text-[15px] leading-6 text-muted">
-              <a href={`mailto:${contact.email}`} className="hover:text-ink">
+              <a href={`mailto:${contact.email}`} className="break-all hover:text-ink">
                 {contact.email}
               </a>{" "}
-              · New Jersey
+              · {t.location}
             </p>
           </div>
         </div>
 
-        <div className="rounded-[4px] bg-white p-5 sm:p-10">
+        <div ref={card} className="rounded-[4px] bg-white p-5 sm:p-10">
           {status === "sent" ? (
             <div role="status" className="grid min-h-[400px] place-content-center text-center">
-              <p className="text-[28px] leading-[1.1] font-bold tracking-[-0.5px]">Thanks, we got your request.</p>
+              <p className="text-[28px] leading-[1.1] font-bold tracking-[-0.5px]">{t.thanksTitle}</p>
               <p className="mx-auto mt-3 max-w-[360px] text-[16px] leading-[25px] text-muted">
-                We’ll review your project and come back with a clear scope and estimate.
+                {t.thanksText}
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} aria-busy={sending} className="flex flex-col gap-6">
               {/* Honeypot: invisible to people, filled in by spam bots */}
               <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="website">{t.honeypot}</label>
                 <input id="website" name="website" tabIndex={-1} autoComplete="off" />
               </div>
-              <ChipGroup name="role" legend="I am a" options={roles} />
-              <ChipGroup name="need" legend="I need" options={needs} />
+              <ChipGroup name="role" legend={t.roleLegend} options={t.roles} />
+              <ChipGroup name="need" legend={t.needLegend} options={t.needs} />
 
               <div className="grid gap-x-[15px] gap-y-[17px] sm:grid-cols-2">
-                <Field id="service" text="Service">
+                <Field id="service" text={t.service}>
                   <select id="service" name="service" className={field} defaultValue="Installation">
-                    <option>Installation</option>
-                    {services.map((s) => (
-                      <option key={s.slug}>{s.title}</option>
+                    <option value="Installation">{t.serviceDefault}</option>
+                    {t.services.map((s) => (
+                      <option key={s.value} value={s.value}>
+                        {s.label}
+                      </option>
                     ))}
                   </select>
                 </Field>
-                <Field id="property" text="Property type">
+                <Field id="property" text={t.property}>
                   <select id="property" name="property" className={field}>
-                    {propertyTypes.map((p) => (
-                      <option key={p}>{p}</option>
+                    {t.propertyTypes.map((p) => (
+                      <option key={p.value} value={p.value}>
+                        {p.label}
+                      </option>
                     ))}
                   </select>
                 </Field>
-                <Field id="area" text="Approx. area (sq ft)">
-                  <input id="area" name="area" type="number" min={0} inputMode="numeric" placeholder="e.g. 850" className={field} />
+                <Field id="area" text={t.area}>
+                  <input id="area" name="area" type="number" min={0} inputMode="numeric" placeholder={t.areaPlaceholder} className={field} />
                 </Field>
-                <Field id="zip" text="Project ZIP code">
+                <Field id="zip" text={t.zip}>
                   <input
                     id="zip"
                     name="zip"
                     inputMode="numeric"
                     autoComplete="postal-code"
                     pattern="[0-9]{5}"
-                    placeholder="e.g. 07030"
+                    placeholder={t.zipPlaceholder}
                     className={field}
                   />
                 </Field>
-                <Field id="budget" text="Budget range" className="sm:col-span-2">
+                <Field id="budget" text={t.budget} className="sm:col-span-2">
                   <select id="budget" name="budget" className={field}>
-                    {budgets.map((b) => (
-                      <option key={b}>{b}</option>
+                    {t.budgets.map((b) => (
+                      <option key={b.value} value={b.value}>
+                        {b.label}
+                      </option>
                     ))}
                   </select>
                 </Field>
-                <Field id="details" text="Project details" className="sm:col-span-2">
+                <Field id="details" text={t.details} className="sm:col-span-2">
                   <textarea
                     id="details"
                     name="details"
                     rows={4}
-                    placeholder="Rooms or units, current floor, timeline, anything we should know"
+                    placeholder={t.detailsPlaceholder}
                     className={`${field} h-auto py-3 leading-[21px]`}
                   />
                 </Field>
-                <Field id="files" text="Photos or plans (optional)" className="sm:col-span-2">
+                <Field id="files" text={t.files} className="sm:col-span-2">
                   <input
                     id="files"
                     name="files"
@@ -215,17 +248,17 @@ export function EstimateRequest() {
                   />
                   <p id="files-hint" className={`mt-1.5 text-[13px] leading-[19px] ${fileCount > MAX_FILES ? "text-[#b3261e]" : "text-muted"}`}>
                     {fileCount > MAX_FILES
-                      ? `${fileCount} files selected. Please choose up to ${MAX_FILES}.`
-                      : `Up to ${MAX_FILES} files. Photos are resized automatically before sending.`}
+                      ? fmt(t.filesTooMany, { count: fileCount, max: MAX_FILES })
+                      : fmt(t.filesHint, { max: MAX_FILES })}
                   </p>
                 </Field>
-                <Field id="name" text="Name">
+                <Field id="name" text={t.name}>
                   <input id="name" name="name" autoComplete="name" required className={field} />
                 </Field>
-                <Field id="phone" text="Phone">
+                <Field id="phone" text={t.phone}>
                   <input id="phone" name="phone" type="tel" autoComplete="tel" required className={field} />
                 </Field>
-                <Field id="email" text="Email" className="sm:col-span-2">
+                <Field id="email" text={t.email} className="sm:col-span-2">
                   <input id="email" name="email" type="email" autoComplete="email" required className={field} />
                 </Field>
               </div>
@@ -234,15 +267,15 @@ export function EstimateRequest() {
                 <p role="alert" className="rounded-[3px] border border-[#e8b4ae] bg-[#fbeeec] px-4 py-3 text-[15px] leading-[22px] text-[#8c1d18]">
                   {error}{" "}
                   <a href={contact.phoneHref} className="font-semibold underline">
-                    Call {contact.phone}
+                    {fmt(t.call, { phone: contact.phone })}
                   </a>
                 </p>
               )}
 
               <div className="flex flex-col-reverse gap-4 pt-[18px] sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[14px] leading-[22px] text-muted">We use your details only to prepare your estimate.</p>
+                <p className="text-[14px] leading-[22px] text-muted">{t.privacy}</p>
                 <ArrowButton type="submit" disabled={sending}>
-                  {sending ? "Sending…" : "Send My Request"}
+                  {sending ? t.sending : t.send}
                 </ArrowButton>
               </div>
             </form>

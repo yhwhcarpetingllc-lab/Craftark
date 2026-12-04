@@ -12,7 +12,7 @@ import { INTRO_KEY } from "./constants";
  * the same session and for reduced motion). Dispatches `intro:exit` when the curtain starts lifting
  * so the page choreography can overlap it.
  */
-export function Preloader() {
+export function Preloader({ tagline }: { tagline: string }) {
   const root = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
 
@@ -78,7 +78,7 @@ export function Preloader() {
           <div data-intro-bar className="h-full origin-left scale-x-0 bg-sage" />
         </div>
         <p className="mt-4 flex w-[260px] justify-between text-[12px] font-semibold tracking-[0.2em] text-khaki uppercase">
-          <span>Built on faith</span>
+          <span>{tagline}</span>
           <span>
             <span ref={count}>000</span>%
           </span>

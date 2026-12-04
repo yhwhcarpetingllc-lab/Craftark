@@ -30,6 +30,8 @@ const COLUMNS = [
   ["filesLink", "Photos / plans"],
   ["fileCount", "Files"],
   ["page", "Sent from"],
+  // New columns go at the end, so rows already in the sheet stay lined up with their headers
+  ["language", "Language"],
 ];
 
 function doPost(e) {
@@ -92,6 +94,16 @@ function getSheet() {
     );
     sheet.getRange(1, 1, 1, COLUMNS.length).setFontWeight("bold");
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < COLUMNS.length) {
+    // A sheet created by an older version of this script: add the headers of the new columns
+    sheet
+      .getRange(1, 1, 1, COLUMNS.length)
+      .setValues([
+        COLUMNS.map(function (c) {
+          return c[1];
+        }),
+      ])
+      .setFontWeight("bold");
   }
   return sheet;
 }

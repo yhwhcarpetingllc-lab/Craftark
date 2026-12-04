@@ -1,39 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Inter_Tight } from "next/font/google";
 import { Interactions } from "@/components/motion/Interactions";
 import { SmoothScroll } from "@/components/motion/MotionProvider";
-import { INTRO_KEY } from "@/components/motion/constants";
+import { INTRO_KEY, LANG_SWITCH_KEY } from "@/components/motion/constants";
 import { Preloader } from "@/components/motion/Preloader";
-import { contact, SITE_URL } from "@/lib/site";
-import "./globals.css";
+import { localeInfo, locales } from "@/i18n/config";
+import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { getContent } from "@/i18n/server";
+import { businessJsonLd, JsonLd } from "@/lib/seo";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import "../globals.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const description =
-  "Professional flooring installation, removal, and repair for property managers, contractors, and homeowners across New Jersey, New York, and Pennsylvania. Install only, or supply and install.";
+// Archivo has no Cyrillic. Russian and Ukrainian letters fall through to Inter Tight, a close grotesque;
+// its unicode-range limits it to Cyrillic, so pages in other languages never download it.
+const cyrillic = Inter_Tight({
+  variable: "--font-cyrillic",
+  subsets: ["cyrillic"],
+  display: "swap",
+  preload: false,
+});
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "YHWH TRUERISE | Flooring Installation in NJ, NY & PA",
-    template: "%s",
-  },
-  description,
-  applicationName: "YHWH TRUERISE",
-  openGraph: {
-    type: "website",
-    siteName: "YHWH TRUERISE",
-    locale: "en_US",
-    title: "YHWH TRUERISE | Flooring Installation in NJ, NY & PA",
-    description,
-    images: [{ url: "/img/hero.webp", alt: "Finished hardwood floor in a modern living room" }],
-  },
-  twitter: { card: "summary_large_image" },
-};
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+// Site-wide fallbacks only. Each page sets its own title, description, canonical URL, and Open Graph
+// block through pageMetadata(); a canonical here would leak into pages that don't (e.g. the 404).
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, c } = await getContent();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: c.common.meta.defaultTitle, template: "%s" },
+    description: c.common.meta.homeDescription,
+    applicationName: SITE_NAME,
+    openGraph: { type: "website", siteName: SITE_NAME, locale: localeInfo[locale].ogLocale },
+    twitter: { card: "summary_large_image" },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#263028",
@@ -41,35 +51,32 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-// Structured data so search engines understand the business and its service area.
-// TODO: add telephone and address once the real contact details are confirmed.
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: "YHWH TRUERISE",
-  description,
-  url: SITE_URL,
-  email: contact.email,
-  areaServed: ["New Jersey", "New York", "Pennsylvania"],
-  image: `${SITE_URL}/img/hero.webp`,
-};
-
 // Runs before first paint: enables JS-only start states and decides whether the intro plays.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add("js","no-curtain");try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("${INTRO_KEY}"))d.classList.add("is-loading");}catch(e){}})();`;
+// After a language switch (a full page load) the page starts under the curtain, which lifts once the
+// choreography is ready, so the hero never sits frozen while the new page's scripts load.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add("js","no-curtain");try{var s=sessionStorage,m=window.matchMedia("(prefers-reduced-motion: reduce)").matches,l=s.getItem("${LANG_SWITCH_KEY}");s.removeItem("${LANG_SWITCH_KEY}");if(m)return;if(!s.getItem("${INTRO_KEY}"))d.classList.add("is-loading");else if(l)d.classList.add("lang-switch");}catch(e){}})();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const { locale, c } = await getContent();
   return (
-    <html lang="en" className={`${archivo.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang={localeInfo[locale].htmlLang}
+      className={`${archivo.variable} ${cyrillic.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before React hydrates */}
       <body className="min-h-full font-sans" suppressHydrationWarning>
-        <Preloader />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <SmoothScroll />
-        <Interactions />
-        {children}
+        <LocaleProvider locale={locale}>
+          <Preloader tagline={c.common.preloader} />
+          {/* Business + website entities; page-level data (breadcrumbs, services, FAQs) references them by @id */}
+          <JsonLd data={businessJsonLd(locale, c.common.meta.businessDescription)} />
+          <SmoothScroll />
+          <Interactions />
+          {children}
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -31,6 +31,8 @@ const EXPO = "expo.out";
  * Refresh), and treating that as a navigation used to flash the route curtain after the intro.
  */
 let lastPath: string | null = null;
+/** Pages whose card grids already played their entrance; coming back to one shows the cards as they were. */
+const cardsShown = new Set<string>();
 
 function inHero(el: Element) {
   return !!el.closest("main > section:first-child");
@@ -167,8 +169,10 @@ function photos() {
   });
 }
 
-/** Cards rise and swing into place in staggered batches. */
-function cards() {
+/** Cards rise and swing into place in staggered batches (first visit to a page only). */
+function cards(path: string) {
+  // Replaying the reveal on a return visit hides cards that are already on screen and wipes them back in: it reads as a flicker
+  if (cardsShown.has(path)) return;
   // On phones, cards inside a .mobile-rail scroll sideways: the rail clips vertical motion, so they slide in from the right instead
   const phone = window.matchMedia("(max-width: 639px)").matches;
   const all = gsap.utils
@@ -181,7 +185,8 @@ function cards() {
     gsap.set(railed, { autoAlpha: 0, x: 90 });
     ScrollTrigger.batch(railed, {
       start: "top 90%",
-      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, x: 0, duration: 1.1, ease: EXPO, stagger: 0.1, overwrite: true }),
+      once: true,
+      onEnter: (batch) => (cardsShown.add(path), gsap.to(batch, { autoAlpha: 1, x: 0, duration: 1.1, ease: EXPO, stagger: 0.1, overwrite: true })),
     });
   }
   if (!items.length) return;
@@ -189,7 +194,10 @@ function cards() {
   gsap.set(items, { autoAlpha: 0, y: 110, rotateX: -28, transformPerspective: 1400, transformOrigin: "50% 0%" });
   ScrollTrigger.batch(items, {
     start: "top 92%",
+    // batch() fires onEnter every time a card re-enters from above; without once the photo wipe replays on each scroll down
+    once: true,
     onEnter: (batch) => {
+      cardsShown.add(path);
       gsap.to(batch, { autoAlpha: 1, y: 0, rotateX: 0, duration: 1.3, ease: EXPO, stagger: 0.12, overwrite: true });
       batch.forEach((li, i) => {
         const photo = li.querySelector(".overflow-hidden > img");
@@ -371,10 +379,12 @@ function finale() {
   }
   const watermark = document.querySelector('footer img[src*="watermark"]');
   if (watermark) {
+    // end "max": the reveal finishes exactly at the last scroll position. Measuring "bottom bottom" on the watermark
+    // itself (which starts pushed 70% down) put the end past the bottom of the page, so it froze half-revealed.
     gsap.fromTo(
       watermark,
       { yPercent: 70, opacity: 0, scale: 0.92 },
-      { yPercent: 0, opacity: 1, scale: 1, ease: "none", scrollTrigger: { trigger: watermark, start: "top bottom", end: "bottom bottom", scrub: true } },
+      { yPercent: 0, opacity: 1, scale: 1, ease: "none", scrollTrigger: { trigger: watermark, start: "top bottom", end: "max", scrub: true } },
     );
   }
   const columns = document.querySelectorAll("footer .wrap > div:first-child > *");
@@ -408,14 +418,15 @@ export function Animations() {
     const run = () => {
       ctx = gsap.context(() => {
         // On the very first load the preloader is lifting; let the hero overlap its exit.
-        const heroDelay = isFirst ? 0.15 : 0.35;
+        // After a language switch the curtain is lifting instead, as on a client-side navigation.
+        const heroDelay = isFirst && !root.classList.contains("lang-switch") ? 0.15 : 0.35;
         heroIntro(heroDelay);
         if (isFirst) navIntro(heroDelay + 0.6);
         headings();
         eyebrows();
         scrubText();
         photos();
-        cards();
+        cards(pathname);
         lists();
         blocks();
         darkSections();
@@ -430,6 +441,20 @@ export function Animations() {
       gsap.delayedCall(2.6, () => ScrollTrigger.refresh());
     };
 
+    // ScrollTrigger only re-measures on window resize. When content changes height on its own (the estimate form
+    // swapping to its thank-you message, an FAQ opening, a late image), every trigger below it is left at stale
+    // positions and the scrubbed finale/footer freeze half-animated. Re-measure whenever the page height changes.
+    let lastHeight = document.body.scrollHeight;
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const heightWatch = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - lastHeight) < 2) return;
+      lastHeight = h;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    heightWatch.observe(document.body);
+
     let cancelled = false;
     const start = () => {
       if (!cancelled) run();
@@ -442,6 +467,8 @@ export function Animations() {
 
     return () => {
       cancelled = true;
+      heightWatch.disconnect();
+      clearTimeout(refreshTimer);
       window.removeEventListener("intro:exit", start);
       restoreMarquee?.();
       mm.revert();

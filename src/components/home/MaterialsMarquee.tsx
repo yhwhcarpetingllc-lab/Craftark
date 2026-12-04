@@ -1,10 +1,12 @@
-const materials = ["Hardwood", "Luxury Vinyl Plank", "Ceramic & Porcelain Tile", "Carpet", "Carpet Tile", "Epoxy", "VCT"];
+import { getContent } from "@/i18n/server";
 
-export function MaterialsMarquee() {
+export async function MaterialsMarquee() {
+  const { c } = await getContent();
+  const materials = c.home.marquee.items;
   // The list is rendered twice so the -50% translate loops seamlessly.
   const items = [...materials, ...materials];
   return (
-    <div className="overflow-hidden border-b border-line bg-white" aria-label="Materials we install">
+    <div className="overflow-hidden border-b border-line bg-white" aria-label={c.home.marquee.label}>
       <ul className="flex h-16 w-max animate-marquee items-center">
         {items.map((m, i) => (
           <li

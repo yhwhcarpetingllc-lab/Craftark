@@ -1,40 +1,24 @@
 import Image from "next/image";
+import { getContent } from "@/i18n/server";
 import { Eyebrow } from "../ui";
 
-// The Figma file only has placeholder review copy. Replace with real, verified reviews before launch.
-const reviews = [
-  {
-    quote: "Real client review: what the project was, how it went, and the result.",
-    image: "/img/review-1.webp",
-    name: "Client name",
-    meta: "Role · City, State · Google",
-  },
-  {
-    quote: "Real client review: ideally from a property manager or contractor about scheduling and communication.",
-    image: "/img/review-2.webp",
-    name: "Client name",
-    meta: "Role · City, State · Google",
-  },
-  {
-    quote: "Real client review: a homeowner on the experience in their home.",
-    image: "/img/review-3.webp",
-    name: "Client name",
-    meta: "Role · City, State · Google",
-  },
-];
+const photos = ["/img/review-1.webp", "/img/review-2.webp", "/img/review-3.webp"];
 
-export function Reviews() {
+export async function Reviews() {
+  const { c } = await getContent();
+  const t = c.home.reviews;
+  const reviews = t.items.map((r, i) => ({ ...r, image: photos[i] }));
   return (
     <section className="bg-stone pt-[69px] pb-18 lg:pb-[116px]">
       <div className="wrap">
-        <Eyebrow>Client reviews</Eyebrow>
-        <h2 className="h-section mt-4">What our clients say.</h2>
-        <p className="mt-4 text-[18px] leading-[27.9px] text-muted">Verified reviews from completed projects.</p>
+        <Eyebrow>{t.eyebrow}</Eyebrow>
+        <h2 className="h-section mt-4">{t.title}</h2>
+        <p className="mt-4 text-[18px] leading-[27.9px] text-muted">{t.intro}</p>
 
         <ul className="mt-10 lg:mt-[46px] grid gap-[18px] md:grid-cols-3">
           {reviews.map((r, i) => (
             <li key={i} className="hover-card flex flex-col sm:min-h-[452px] rounded-[4px] bg-white px-6 pt-6 pb-[27px]">
-              <div className="flex gap-[3px]" role="img" aria-label="5 out of 5 stars">
+              <div className="flex gap-[3px]" role="img" aria-label={t.stars}>
                 {Array.from({ length: 5 }, (_, j) => (
                   <Image key={j} src="/icons/star.svg" alt="" width={16} height={16} />
                 ))}

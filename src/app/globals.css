@@ -17,7 +17,7 @@
   --color-gray: #545e55; /* card copy */
   --color-placeholder: #d6dbc9; /* empty media slots */
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), var(--font-cyrillic), ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 40s linear infinite;
   @keyframes marquee {
@@ -172,6 +172,42 @@ html.no-curtain .curtain {
   display: none;
 }
 
+/* Language switch (a full page load). Leaving: the curtain drops over the old page while the new one loads. */
+html.lang-leaving .curtain {
+  display: grid;
+  animation: curtain-drop 0.55s var(--ease-in-out) both;
+}
+html.lang-leaving .curtain img {
+  animation: curtain-logo 0.55s var(--ease-in-out) reverse both;
+}
+@keyframes curtain-drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Arriving: the new page starts covered and the curtain lifts once the choreography is ready
+   (a separately named animation lifts it anyway if the scripts never run). */
+html.lang-switch .curtain {
+  display: grid;
+}
+html.lang-switch:not(.anim-ready) .curtain {
+  animation: curtain-lift-failsafe 1s var(--ease-in-out) 4s both;
+}
+html.lang-switch:not(.anim-ready) .curtain img {
+  animation: none;
+}
+@keyframes curtain-lift-failsafe {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
 /* Reading progress bar */
 @supports (animation-timeline: scroll()) {
   .scroll-progress {
@@ -302,7 +338,7 @@ summary,
 }
 
 /* Custom cursor ring blends with whatever is under it */
-.cursor-ring {
+.cursor-ring > div {
   will-change: transform;
 }
 
@@ -326,4 +362,18 @@ summary,
     translate: none;
     scale: none;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Translations                                                         */
+/* Spanish, Portuguese, Russian and Ukrainian run 15–35% longer than    */
+/* English and have long compound words ("Задокументированный"). Let    */
+/* them hyphenate (by the page's lang) and, as a last resort, break, so  */
+/* a single word can never widen a grid column past the screen.         */
+/* ------------------------------------------------------------------ */
+html:not([lang^="en"]) :is(h1, h2, h3, h4, dd, th) {
+  hyphens: auto;
+}
+html:not([lang^="en"]) :is(h1, h2, h3, h4, p, li, dt, dd, label, legend, th, td, blockquote) {
+  overflow-wrap: anywhere;
 }
