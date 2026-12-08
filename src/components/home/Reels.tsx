@@ -33,7 +33,7 @@ export async function Reels({ id = "work", className = "pt-[67px] pb-[120px]", .
               {intro}
             </p>
           </div>
-          <ArrowButton href="/#work" className="self-start lg:mb-[66px] lg:self-auto">
+          <ArrowButton href="/our-work" className="self-start lg:mb-[66px] lg:self-auto">
             {r.button}
           </ArrowButton>
         </div>

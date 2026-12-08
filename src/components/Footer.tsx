@@ -72,7 +72,7 @@ export async function Footer({ cta, backdrop = "" }: { cta?: FinalCtaContent; ba
       title: f.companyTitle,
       links: [
         { label: f.company.about, href: "/about" },
-        { label: f.company.work, href: "/#work" },
+        { label: f.company.work, href: "/our-work" },
         { label: f.company.supply, href: "/supply-install" },
         { label: f.company.commercial, href: "/commercial" },
         { label: f.company.process, href: "/process" },

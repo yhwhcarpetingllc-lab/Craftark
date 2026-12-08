@@ -4,7 +4,7 @@ import { services } from "@/lib/services";
 import type { Text } from "@/i18n/text";
 import { common } from "./common";
 import { home } from "./home";
-import { about, commercial, processPage, servicePageUi, servicesPage, supply } from "./pages";
+import { about, commercial, ourWork, processPage, servicePageUi, servicesPage, supply } from "./pages";
 
 const bySlug = <T extends { slug: string }>(list: T[]) => Object.fromEntries(list.map((item) => [item.slug, item])) as Record<string, T>;
 
@@ -18,6 +18,7 @@ export const en = {
   commercial,
   processPage,
   supply,
+  ourWork,
   faq,
   services: bySlug(services),
   servicePages: bySlug(servicePages),

@@ -173,7 +173,7 @@ const pt: Translation = {
   home: {
     meta: { title: "Instalação de pisos em NJ, NY e PA | YHWH TRUERISE" },
     hero: {
-      imageAlt: "Piso de madeira finalizado em um cômodo claro e vazio",
+      imageAlt: "Piso de madeira finalizado em uma sala moderna",
       titleLine1: "Não só instalamos pisos.",
       titleLine2: "Mantemos seus projetos andando.",
       lede:
@@ -198,7 +198,7 @@ const pt: Translation = {
         "Todo projeto é mais do que um piso. É o seu cronograma, o seu orçamento e o seu imóvel, por isso planejamos, comunicamos e entregamos com o mesmo cuidado que colocamos na instalação.",
       body:
         "A YHWH TRUERISE oferece instalação, remoção e reparo profissional de pisos para projetos residenciais e comerciais em Nova Jersey, Nova York e Pensilvânia.",
-      imageAlt: "Instalador trabalhando em um piso de madeira",
+      imageAlt: "Instalador colocando piso vinílico (LVP)",
       stats: [
         { value: "3", label: "Estados atendidos: NJ, NY e PA" },
         { value: "11", label: "Serviços de pisos, superfícies e acabamentos" },
@@ -272,7 +272,7 @@ const pt: Translation = {
       eyebrow: "Por que a YHWH TRUERISE",
       title: "Assim é trabalhar com a YHWH TRUERISE.",
       text: "Sem achismos e sem surpresas: uma experiência baseada em compromissos claros e execução confiável.",
-      imageAlt: "Instalador colocando a manta do carpete em um quarto",
+      imageAlt: "Responsável pelo projeto mostrando o piso finalizado a uma cliente",
     },
     commitments: [
       { title: "Um orçamento claro", text: "Escopo, materiais, preparação e datas por escrito antes de começar." },
@@ -324,7 +324,7 @@ const pt: Translation = {
       eyebrow: "Pisos comerciais",
       title: "Soluções de pisos que mantêm seus imóveis funcionando.",
       text: "Instalação, troca e reparo coordenados para escritórios, lojas, imóveis multifamiliares e outros projetos comerciais.",
-      imageAlt: "Autonivelante aplicado em um espaço comercial",
+      imageAlt: "Corredor de escritório com carpete em placas",
       button: "Serviços comerciais",
     },
     commercialChecks: [
@@ -573,7 +573,7 @@ const pt: Translation = {
     },
     og: { eyebrow: "Pisos comerciais", title: "Soluções de pisos que mantêm seus imóveis funcionando." },
     hero: {
-      imageAlt: "Equipe preparando o contrapiso em um espaço comercial",
+      imageAlt: "Recepção comercial com piso recém-instalado",
       crumb: "Comercial",
       eyebrow: "Pisos comerciais",
       title: [{ text: "Soluções de pisos\nque mantêm\nseus imóveis " }, { text: "funcionando." }],
@@ -598,7 +598,7 @@ const pt: Translation = {
       ],
     },
     process: {
-      imageAlt: "Remoção de revestimento antigo em um espaço comercial",
+      imageAlt: "Responsável pelo projeto revisando uma obra comercial com o cliente",
       eyebrow: "Como funcionam os projetos comerciais",
       title: "Escopo claro.\nCronograma prático.",
       text: "Trabalhos comerciais envolvem mais pessoas. Mantemos o escopo, o cronograma e os avisos em um só lugar.",
@@ -714,7 +714,7 @@ const pt: Translation = {
     },
     og: { eyebrow: "Fornecimento e instalação", title: "Pisos exclusivos, preço de atacado." },
     hero: {
-      imageAlt: "Material de piso pronto para instalar",
+      imageAlt: "Amostras de piso para escolher",
       crumb: "Fornecimento e instalação",
       eyebrow: "Fornecimento e instalação",
       title: [{ text: "Pisos exclusivos,\n" }, { text: "preço de atacado." }],
@@ -811,6 +811,32 @@ const pt: Translation = {
       text: "Envie as medidas dos cômodos, algumas fotos e o seu orçamento. Recomendamos opções e orçamos material e mão de obra em um só orçamento.",
       secondary: "Preço de só instalação",
     },
+  },
+
+  ourWork: {
+    meta: { title: "Nosso trabalho: projetos de pisos em NJ, NY e PA | YHWH TRUERISE", description: "Fotos de obras reais da YHWH TRUERISE: madeira, vinílico (LVP), carpete, escadas e pisos comerciais instalados em Nova Jersey, Nova York e Pensilvânia." },
+    og: { eyebrow: "Nosso trabalho", title: "Pisos que instalamos em NJ, NY e PA." },
+    hero: { eyebrow: "Nosso trabalho", title: "Pisos que instalamos\nem NJ, NY e PA.", lede: "Projetos reais de casas e empresas, de uma única cozinha a um espaço comercial inteiro. Filtre por material para encontrar trabalhos como o seu." },
+    filters: { label: "Filtrar projetos por material", all: "Todos", hardwood: "Madeira", lvp: "LVP", carpet: "Carpete", commercial: "Comercial", remodeling: "Reforma" },
+    card: { view: "Ver projeto", photos: "{n} fotos" },
+    loadMore: "Carregar mais projetos",
+    showing: "Mostrando {shown} de {total} projetos",
+    gallery: { close: "Fechar", previous: "Foto anterior", next: "Próxima foto", counter: "Foto {n} de {total}", photoAlt: "{title}, foto {n}" },
+    projects: [
+      { title: "Espaço comercial, da laje ao acabamento", summary: "Revestimento antigo removido, laje desbastada e nivelada, e depois LVP de carvalho claro em todo o espaço." },
+      { title: "Quarto com piso em réguas", summary: "Réguas em tom de carvalho quente com rodapés bem acabados em um quarto claro." },
+      { title: "Cozinha em LVP de carvalho cinza", summary: "Réguas resistentes à água ao redor dos armários e eletrodomésticos, limpas e prontas para uso." },
+      { title: "Carpete de quarto", summary: "Manta nova e um carpete neutro e macio, esticado e recortado de parede a parede." },
+      { title: "Pisos e espelhos de escada", summary: "Escada desgastada revestida com pisos e bocéis combinando." },
+      { title: "Sala sobre piso antigo", summary: "Contrapiso reparado e revestido antes de as novas réguas serem colocadas." },
+      { title: "Troca de carpete", summary: "Carpete antigo removido e substituído, com uma transição limpa para o piso do corredor." },
+      { title: "Piso de banheiro", summary: "Réguas à prova d’água ajustadas ao redor da banheira, do vaso e do gabinete." },
+      { title: "Apartamento em réguas cinza", summary: "Um LVP cinza frio em todos os cômodos para um visual contínuo." },
+      { title: "Quarto de madeira, do preparo ao acabamento", summary: "Piso antigo removido e base nivelada antes da instalação do novo piso." },
+      { title: "Reforma de cômodo", summary: "Nova estrutura de paredes e mudanças de layout antes da fase de pisos." },
+    ],
+    commitments: { eyebrow: "O que você pode esperar", title: "Nossos compromissos\nem cada obra.", intro: "Sem achismos e sem surpresas: uma experiência de pisos baseada em compromissos claros e execução confiável." },
+    final: { title: "Pronto para\no primeiro passo?", text: "Envie os detalhes e algumas fotos. Agendaremos a avaliação e colocaremos o plano por escrito." },
   },
 
   faq: {

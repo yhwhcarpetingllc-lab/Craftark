@@ -218,7 +218,7 @@ export const commercial = {
   },
   og: { eyebrow: "Commercial flooring", title: "Flooring solutions that keep properties moving." },
   hero: {
-    imageAlt: "Crew preparing the subfloor in a commercial space",
+    imageAlt: "Commercial lobby with a newly installed floor",
     crumb: "Commercial",
     eyebrow: "Commercial flooring",
     title: [
@@ -246,7 +246,7 @@ export const commercial = {
     ],
   },
   process: {
-    imageAlt: "Old tile being removed in a commercial space",
+    imageAlt: "Project lead reviewing a commercial job site with the client",
     eyebrow: "How commercial projects run",
     title: "Clear scopes.\nPractical scheduling." as RichText,
     text: "Commercial work has more people involved. We keep the scope, the schedule, and the updates in one place.",
@@ -371,7 +371,7 @@ export const supply = {
   },
   og: { eyebrow: "Supply & install", title: "Exclusive floors, trade prices." },
   hero: {
-    imageAlt: "Flooring material ready for installation",
+    imageAlt: "Flooring samples to choose from",
     crumb: "Supply & Install",
     eyebrow: "Supply & install",
     title: [
@@ -470,5 +470,63 @@ export const supply = {
     title: "Tell us your\nbudget. We’ll\nshow you\nwhat it gets." as RichText,
     text: "Send your room sizes, a few photos, and your budget. We’ll recommend options and quote material and labor on one estimate.",
     secondary: "Installation-Only Price",
+  },
+};
+
+export const ourWork = {
+  meta: {
+    title: "Our Work: Flooring Projects in NJ, NY & PA | YHWH TRUERISE",
+    description:
+      "Photos from real YHWH TRUERISE jobs: hardwood, luxury vinyl plank, carpet, stairs, and commercial floors installed in New Jersey, New York, and Pennsylvania.",
+  },
+  og: { eyebrow: "Our work", title: "Floors we’ve installed across NJ, NY & PA." },
+  hero: {
+    eyebrow: "Our work",
+    title: "Floors we’ve installed\nacross NJ, NY & PA." as RichText,
+    lede: "Real projects from homes and businesses, from a single kitchen to a full commercial space. Filter by material to find work like yours.",
+  },
+  filters: {
+    label: "Filter projects by material",
+    all: "All",
+    hardwood: "Hardwood",
+    lvp: "LVP",
+    carpet: "Carpet",
+    commercial: "Commercial",
+    remodeling: "Remodeling",
+  },
+  card: {
+    view: "View project",
+    photos: "{n} photos",
+  },
+  loadMore: "Load more projects",
+  showing: "Showing {shown} of {total} projects",
+  gallery: {
+    close: "Close",
+    previous: "Previous photo",
+    next: "Next photo",
+    counter: "Photo {n} of {total}",
+    photoAlt: "{title}, photo {n}",
+  },
+  projects: [
+    { title: "Commercial unit, slab to finish", summary: "Old tile removed, slab ground and leveled, then light oak LVP throughout." },
+    { title: "Bedroom plank floor", summary: "Warm oak-tone planks with clean baseboard lines in a bright bedroom." },
+    { title: "Kitchen in gray oak LVP", summary: "Water-resistant plank around the cabinets and appliances, swept clean and ready to use." },
+    { title: "Bedroom carpet", summary: "New pad and a soft neutral carpet, stretched and trimmed wall to wall." },
+    { title: "Stair treads and risers", summary: "Worn stairs refaced with matching plank treads and nosing." },
+    { title: "Living room over old tile", summary: "Subfloor repaired and sheathed before the new planks went down." },
+    { title: "Carpet replacement", summary: "Old carpet pulled up and replaced, with a clean transition to the hallway floor." },
+    { title: "Bathroom floor", summary: "Waterproof plank fitted tight around the tub, toilet, and vanity." },
+    { title: "Gray plank apartment", summary: "A cool gray LVP carried through the rooms for one continuous look." },
+    { title: "Hardwood room, prep to finish", summary: "Old floor cleared and the base leveled before the new floor went in." },
+    { title: "Room remodel", summary: "New wall framing and layout changes before the flooring phase." },
+  ],
+  commitments: {
+    eyebrow: "What you can expect",
+    title: "Our commitments\non every job." as RichText,
+    intro: "No guesswork and no surprises: a flooring experience built on clear commitments and dependable execution.",
+  },
+  final: {
+    title: "Ready for\nstep one?" as RichText,
+    text: "Send us the details and a few photos. We’ll schedule the assessment and put the plan in writing.",
   },
 };

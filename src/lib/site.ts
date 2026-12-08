@@ -19,8 +19,7 @@ export const navLinks = [
   { key: "services", href: "/services" },
   { key: "supplyInstall", href: "/supply-install" },
   { key: "commercial", href: "/commercial" },
-  // There is no "Our Work" page in Figma yet; it points to the project videos on the home page.
-  { key: "ourWork", href: "/#work" },
+  { key: "ourWork", href: "/our-work" },
   { key: "about", href: "/about" },
 ] as const;
 
@@ -35,4 +34,4 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://yhwhtrueri
 export const SITE_NAME = "YHWH TRUERISE";
 
 /** Shown as <lastmod> in the sitemap. Update it when page content changes so search engines recrawl. */
-export const CONTENT_UPDATED = "2026-12-03";
+export const CONTENT_UPDATED = "2026-12-08";

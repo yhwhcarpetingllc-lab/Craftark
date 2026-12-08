@@ -5,7 +5,7 @@ export const home = {
   meta: { title: "Flooring Installation in NJ, NY & PA | YHWH TRUERISE" },
 
   hero: {
-    imageAlt: "Finished hardwood floor in a bright, empty room",
+    imageAlt: "Finished hardwood floor in a modern living room",
     titleLine1: "We don’t just install floors.",
     titleLine2: "We keep projects moving.",
     lede:
@@ -32,7 +32,7 @@ export const home = {
       "Every project is more than a floor. It’s your schedule, your budget, and your property, so we plan, communicate, and deliver with the same care we put into the installation.",
     body:
       "YHWH TRUERISE brings professional flooring installation, removal, and repair to residential and commercial projects across New Jersey, New York, and Pennsylvania.",
-    imageAlt: "Installer working on a hardwood floor",
+    imageAlt: "Installer fitting luxury vinyl plank flooring",
     stats: [
       { value: "3", label: "States served: NJ, NY, and PA" },
       { value: "11", label: "Flooring, surface, and finishing services" },
@@ -120,7 +120,7 @@ export const home = {
     eyebrow: "Why YHWH TRUERISE",
     title: "What working with YHWH TRUERISE looks like.",
     text: "No guesswork and no surprises: a flooring experience built on clear commitments and dependable execution.",
-    imageAlt: "Installer laying carpet padding in a bedroom",
+    imageAlt: "Project lead walking a client through a finished floor",
   },
 
   /** Four commitments, shared by the home page and /process. */
@@ -178,7 +178,7 @@ export const home = {
     eyebrow: "Commercial flooring",
     title: "Flooring solutions that keep properties moving.",
     text: "Coordinated installation, replacement, and repair for offices, retail spaces, multifamily properties, and other commercial projects.",
-    imageAlt: "Self-leveling underlayment poured in a commercial space",
+    imageAlt: "Office corridor with commercial carpet tile",
     button: "Commercial Services",
   },
 

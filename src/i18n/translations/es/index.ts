@@ -173,7 +173,7 @@ const es: Translation = {
   home: {
     meta: { title: "Instalación de pisos en NJ, NY y PA | YHWH TRUERISE" },
     hero: {
-      imageAlt: "Piso de madera terminado en una habitación luminosa y vacía",
+      imageAlt: "Piso de madera terminado en una sala moderna",
       titleLine1: "No solo instalamos pisos.",
       titleLine2: "Mantenemos sus proyectos en marcha.",
       lede:
@@ -198,7 +198,7 @@ const es: Translation = {
         "Cada proyecto es más que un piso. Es su calendario, su presupuesto y su propiedad, por eso planificamos, comunicamos y entregamos con el mismo cuidado que ponemos en la instalación.",
       body:
         "YHWH TRUERISE ofrece instalación, retiro y reparación profesional de pisos para proyectos residenciales y comerciales en Nueva Jersey, Nueva York y Pensilvania.",
-      imageAlt: "Instalador trabajando en un piso de madera",
+      imageAlt: "Instalador colocando piso vinílico de lujo (LVP)",
       stats: [
         { value: "3", label: "Estados atendidos: NJ, NY y PA" },
         { value: "11", label: "Servicios de pisos, superficies y acabados" },
@@ -272,7 +272,7 @@ const es: Translation = {
       eyebrow: "Por qué YHWH TRUERISE",
       title: "Así es trabajar con YHWH TRUERISE.",
       text: "Sin conjeturas ni sorpresas: una experiencia basada en compromisos claros y una ejecución confiable.",
-      imageAlt: "Instalador colocando el acolchado de la alfombra en un dormitorio",
+      imageAlt: "Responsable del proyecto recorriendo un piso terminado con una clienta",
     },
     commitments: [
       { title: "Un presupuesto claro", text: "Alcance, materiales, preparación y fechas por escrito antes de empezar." },
@@ -324,7 +324,7 @@ const es: Translation = {
       eyebrow: "Pisos comerciales",
       title: "Soluciones de pisos que mantienen sus propiedades en marcha.",
       text: "Instalación, reemplazo y reparación coordinados para oficinas, locales comerciales, propiedades multifamiliares y otros proyectos comerciales.",
-      imageAlt: "Autonivelante vertido en un local comercial",
+      imageAlt: "Pasillo de oficina con alfombra modular comercial",
       button: "Servicios comerciales",
     },
     commercialChecks: [
@@ -573,7 +573,7 @@ const es: Translation = {
     },
     og: { eyebrow: "Pisos comerciales", title: "Soluciones de pisos que mantienen sus propiedades en marcha." },
     hero: {
-      imageAlt: "Equipo preparando el contrapiso en un local comercial",
+      imageAlt: "Vestíbulo comercial con piso recién instalado",
       crumb: "Comercial",
       eyebrow: "Pisos comerciales",
       title: [{ text: "Soluciones de pisos\nque mantienen\nsus propiedades " }, { text: "en marcha." }],
@@ -598,7 +598,7 @@ const es: Translation = {
       ],
     },
     process: {
-      imageAlt: "Retiro de baldosas antiguas en un local comercial",
+      imageAlt: "Responsable del proyecto revisando una obra comercial con el cliente",
       eyebrow: "Cómo funcionan los proyectos comerciales",
       title: "Alcance claro.\nHorarios prácticos.",
       text: "En los trabajos comerciales participan más personas. Mantenemos el alcance, el cronograma y los avisos en un solo lugar.",
@@ -714,7 +714,7 @@ const es: Translation = {
     },
     og: { eyebrow: "Suministro e instalación", title: "Pisos exclusivos, precio de mayorista." },
     hero: {
-      imageAlt: "Material de piso listo para instalar",
+      imageAlt: "Muestras de pisos para elegir",
       crumb: "Suministro e instalación",
       eyebrow: "Suministro e instalación",
       title: [{ text: "Pisos exclusivos,\n" }, { text: "precio de mayorista." }],
@@ -811,6 +811,32 @@ const es: Translation = {
       text: "Envíe las medidas de las habitaciones, algunas fotos y su presupuesto. Le recomendaremos opciones y cotizaremos material y mano de obra en un solo presupuesto.",
       secondary: "Precio de solo instalación",
     },
+  },
+
+  ourWork: {
+    meta: { title: "Nuestro trabajo: proyectos de pisos en NJ, NY y PA | YHWH TRUERISE", description: "Fotos de trabajos reales de YHWH TRUERISE: madera, vinílico de lujo (LVP), alfombra, escaleras y pisos comerciales instalados en Nueva Jersey, Nueva York y Pensilvania." },
+    og: { eyebrow: "Nuestro trabajo", title: "Pisos que hemos instalado en NJ, NY y PA." },
+    hero: { eyebrow: "Nuestro trabajo", title: "Pisos que hemos instalado\nen NJ, NY y PA.", lede: "Proyectos reales de hogares y negocios, desde una sola cocina hasta un local comercial completo. Filtre por material para encontrar trabajos como el suyo." },
+    filters: { label: "Filtrar proyectos por material", all: "Todos", hardwood: "Madera", lvp: "LVP", carpet: "Alfombra", commercial: "Comercial", remodeling: "Remodelación" },
+    card: { view: "Ver proyecto", photos: "{n} fotos" },
+    loadMore: "Cargar más proyectos",
+    showing: "Mostrando {shown} de {total} proyectos",
+    gallery: { close: "Cerrar", previous: "Foto anterior", next: "Foto siguiente", counter: "Foto {n} de {total}", photoAlt: "{title}, foto {n}" },
+    projects: [
+      { title: "Local comercial, de la losa al acabado", summary: "Baldosa antigua retirada, losa pulida y nivelada, y después LVP de roble claro en todo el espacio." },
+      { title: "Dormitorio con piso de tablones", summary: "Tablones en tono roble cálido con zócalos limpios en un dormitorio luminoso." },
+      { title: "Cocina en LVP de roble gris", summary: "Tablón resistente al agua alrededor de gabinetes y electrodomésticos, limpio y listo para usar." },
+      { title: "Alfombra de dormitorio", summary: "Acolchado nuevo y una alfombra neutra y suave, estirada y recortada de pared a pared." },
+      { title: "Huellas y contrahuellas de escalera", summary: "Escalera desgastada revestida con huellas y narices a juego." },
+      { title: "Sala sobre baldosa antigua", summary: "Contrapiso reparado y revestido antes de colocar los tablones nuevos." },
+      { title: "Cambio de alfombra", summary: "Alfombra vieja retirada y reemplazada, con una transición limpia al piso del pasillo." },
+      { title: "Piso de baño", summary: "Tablón impermeable ajustado alrededor de la bañera, el inodoro y el mueble." },
+      { title: "Apartamento en tablón gris", summary: "Un LVP gris frío en todas las habitaciones para un aspecto continuo." },
+      { title: "Habitación de madera, de la preparación al acabado", summary: "Piso viejo retirado y base nivelada antes de instalar el piso nuevo." },
+      { title: "Remodelación de habitación", summary: "Nueva estructura de paredes y cambios de distribución antes de la fase de pisos." },
+    ],
+    commitments: { eyebrow: "Lo que puede esperar", title: "Nuestros compromisos\nen cada trabajo.", intro: "Sin adivinanzas ni sorpresas: una experiencia de pisos basada en compromisos claros y una ejecución confiable." },
+    final: { title: "¿Listo para\nel primer paso?", text: "Envíenos los detalles y algunas fotos. Programaremos la evaluación y pondremos el plan por escrito." },
   },
 
   faq: {

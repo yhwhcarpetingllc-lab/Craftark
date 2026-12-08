@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = CONTENT_UPDATED;
   const absolute = (map: Record<string, string>) => Object.fromEntries(Object.entries(map).map(([k, v]) => [k, `${SITE_URL}${v}`]));
   const pages = [
-    ...["/", "/services", "/supply-install", "/commercial", "/process", "/about"].map((path) => ({
+    ...["/", "/services", "/supply-install", "/commercial", "/process", "/about", "/our-work"].map((path) => ({
       path,
       priority: path === "/" ? 1 : 0.8,
       images: undefined as string[] | undefined,
