@@ -568,7 +568,7 @@ const pt: Translation = {
 
   commercial: {
     meta: {
-      title: "Pisos comerciais em NJ, NY e PA | YHWH TRUERISE",
+      title: "Empreiteira de pisos comerciais em NJ, NY e PA | YHWH TRUERISE",
       description:
         "Instalação e reparo de pisos comerciais para escritórios, lojas e multifamiliares em NJ, NY e PA, com escopo por escrito e horários conforme sua operação.",
     },

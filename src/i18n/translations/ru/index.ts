@@ -544,7 +544,7 @@ const ru: Translation = {
 
   commercial: {
     meta: {
-      title: "Коммерческие полы в NJ, NY и PA | YHWH TRUERISE",
+      title: "Подрядчик по коммерческим полам в NJ, NY и PA | YHWH TRUERISE",
       description:
         "Монтаж и ремонт коммерческих полов для офисов, магазинов и многоквартирных домов в NJ, NY и PA — с письменным объёмом работ и графиком под вашу работу.",
     },

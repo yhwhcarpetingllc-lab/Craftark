@@ -34,6 +34,16 @@ let lastPath: string | null = null;
 /** Pages whose card grids already played their entrance; coming back to one shows the cards as they were. */
 const cardsShown = new Set<string>();
 
+/**
+ * Line masks clip at the line box, and tight display leading (≈0.98) puts descenders (p, j, g) outside it.
+ * Grow each mask downward and pull the next line back up so the layout is unchanged but nothing is cut.
+ */
+function splitMasked(el: HTMLElement, type: string) {
+  const split = SplitText.create(el, { type, mask: "lines" });
+  gsap.set(split.masks, { paddingBottom: "0.2em", marginBottom: "-0.2em" });
+  return split;
+}
+
 function inHero(el: Element) {
   return !!el.closest("main > section:first-child");
 }
@@ -63,7 +73,7 @@ function heroIntro(delay: number) {
 
   const title = hero.querySelector<HTMLElement>("[data-hero-title]");
   if (title) {
-    const split = SplitText.create(title, { type: "lines,words,chars", mask: "lines" });
+    const split = splitMasked(title, "lines,words,chars");
     gsap.set(title, { autoAlpha: 1 });
     tl.from(split.chars, { yPercent: 115, rotate: 12, duration: 1.3, stagger: 0.022 }, 0.55);
   }
@@ -102,7 +112,7 @@ function navIntro(delay: number) {
 function headings() {
   gsap.utils.toArray<HTMLElement>("main section h2").forEach((h) => {
     if (inHero(h)) return;
-    const split = SplitText.create(h, { type: "lines,words", mask: "lines" });
+    const split = splitMasked(h, "lines,words");
     gsap.from(split.words, {
       yPercent: 120,
       rotate: 7,
@@ -373,7 +383,7 @@ function finale() {
     );
     const heading = cta.querySelector("h2");
     if (heading) {
-      const split = SplitText.create(heading, { type: "lines,words", mask: "lines" });
+      const split = splitMasked(heading, "lines,words");
       gsap.from(split.words, { yPercent: 120, duration: 1.2, ease: EXPO, stagger: 0.06, scrollTrigger: { trigger: cta, start: "top 70%" } });
     }
   }

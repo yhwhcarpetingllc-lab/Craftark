@@ -25,6 +25,10 @@ export function proxy(request: NextRequest) {
   const first = pathname.split("/")[1];
   const chosen = request.cookies.get(LOCALE_COOKIE)?.value;
 
+  // English og:image URLs keep the /en prefix (metadata routes can't drop it); serve them as-is,
+  // since some social crawlers won't follow a redirect for the preview image.
+  if (first === defaultLocale && pathname.endsWith("/opengraph-image")) return NextResponse.next();
+
   // /en/... is the internal path behind English pages: send visitors to the clean URL.
   // The language switcher links here to pick English, so remember that choice on the way.
   // 307, not 308: a cached permanent redirect would skip this proxy and never update the cookie.

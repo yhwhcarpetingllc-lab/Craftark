@@ -1,12 +1,12 @@
 import { contentFor } from "@/i18n/content";
-import { ogImage, ogLocale, ogSize } from "@/lib/og";
+import { ogContentType, ogImage, ogLocale, ogSize } from "@/lib/og";
 
 export const alt = "YHWH TRUERISE";
 export const size = ogSize;
-export const contentType = "image/png";
+export const contentType = ogContentType;
 
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
   const locale = await ogLocale(params);
   const og = contentFor(locale).about.og;
-  return ogImage({ locale, eyebrow: og.eyebrow, title: og.title });
+  return ogImage({ locale, eyebrow: og.eyebrow, title: og.title, image: "/img/pages/about-hero.webp" });
 }

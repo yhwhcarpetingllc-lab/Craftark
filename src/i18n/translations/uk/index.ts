@@ -544,7 +544,7 @@ const uk: Translation = {
 
   commercial: {
     meta: {
-      title: "Комерційна підлога в NJ, NY і PA | YHWH TRUERISE",
+      title: "Підрядник з комерційної підлоги в NJ, NY і PA | YHWH TRUERISE",
       description:
         "Монтаж і ремонт комерційної підлоги для офісів, магазинів і багатоквартирних будинків у NJ, NY і PA — з письмовим обсягом робіт і графіком під вашу роботу.",
     },

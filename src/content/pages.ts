@@ -212,7 +212,7 @@ export const about = {
 
 export const commercial = {
   meta: {
-    title: "Commercial Flooring in NJ, NY & PA | YHWH TRUERISE",
+    title: "Commercial Flooring Contractor in NJ, NY & PA | YHWH TRUERISE",
     description:
       "Commercial flooring installation and repair for offices, retail, and multifamily in NJ, NY & PA, with written scopes and scheduling around your operations.",
   },

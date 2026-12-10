@@ -6,7 +6,7 @@ export const contact = {
   phone2Href: "tel:+13477140359",
   /** WhatsApp is on the main number, (478) 998-8641 */
   whatsappHref: "https://wa.me/14789988641",
-  email: "yhwhcarpetingllc@gmail.com",
+  email: "info@yhwhtruerise.com",
   /** Mailing address (mailbox, not a storefront). Shown in the footer and in the business schema. */
   address: {
     street: "1077 North Avenue #6081",
@@ -34,7 +34,7 @@ export const ESTIMATE_HREF = "/#estimate";
 export const serviceHref = (slug: string) => `/services/${slug}`;
 
 /** Production URL, used for canonical links, the sitemap, and social previews. Set NEXT_PUBLIC_SITE_URL when deploying. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://yhwhtruerise.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.yhwhtruerise.com").replace(/\/$/, "");
 
 export const SITE_NAME = "YHWH TRUERISE";
 
