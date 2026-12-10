@@ -56,6 +56,10 @@ export function businessJsonLd(locale: Locale, description: string) {
         image: absoluteUrl("/img/hero.webp"),
         email: contact.email,
         telephone: "+1-478-998-8641",
+        contactPoint: [
+          { "@type": "ContactPoint", telephone: "+1-478-998-8641", contactType: "customer service", description: "Calls and WhatsApp" },
+          { "@type": "ContactPoint", telephone: "+1-347-714-0359", contactType: "customer service", description: "Calls" },
+        ],
         address: {
           "@type": "PostalAddress",
           streetAddress: contact.address.street,

@@ -116,13 +116,19 @@ export async function Footer({ cta, backdrop = "" }: { cta?: FinalCtaContent; ba
               <h3 className={columnTitle}>{f.contactTitle}</h3>
               <ul className={linkList}>
                 <li>
-                  <a href={contact.phoneHref} className={`${linkTap} hover:text-white`}>
+                  {f.callLabel}:{" "}
+                  <a href={contact.phone2Href} className={`${linkTap} whitespace-nowrap hover:text-white`}>
+                    {contact.phone2}
+                  </a>{" "}
+                  /{" "}
+                  <a href={contact.phoneHref} className={`${linkTap} whitespace-nowrap hover:text-white`}>
                     {contact.phone}
                   </a>
                 </li>
                 <li>
-                  <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={`${linkTap} hover:text-white`}>
-                    WhatsApp
+                  WhatsApp:{" "}
+                  <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={`${linkTap} whitespace-nowrap hover:text-white`}>
+                    {contact.phone}
                   </a>
                 </li>
                 <li>
@@ -130,11 +136,13 @@ export async function Footer({ cta, backdrop = "" }: { cta?: FinalCtaContent; ba
                     {contact.email}
                   </a>
                 </li>
-                <li className="py-1.5 text-line sm:py-0">
+                <li>
                   <address className="not-italic">
-                    {contact.address.street}
-                    <br />
-                    {contact.address.city}, {contact.address.region} {contact.address.postalCode}
+                    <a href={contact.mapsHref} target="_blank" rel="noopener noreferrer" className={`${linkTap} text-line hover:text-white`}>
+                      {contact.address.street}
+                      <br />
+                      {contact.address.city}, {contact.address.region} {contact.address.postalCode}
+                    </a>
                   </address>
                 </li>
                 <li>

@@ -54,6 +54,7 @@ const ru: Translation = {
       servicesTitle: "Услуги",
       companyTitle: "Компания",
       contactTitle: "Контакты",
+      callLabel: "Звонки",
       services: {
         hardwood: "Деревянные полы",
         lvp: "Виниловый ламинат (LVP)",

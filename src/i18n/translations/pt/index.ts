@@ -54,6 +54,7 @@ const pt: Translation = {
       servicesTitle: "Serviços",
       companyTitle: "Empresa",
       contactTitle: "Contato",
+      callLabel: "Ligações",
       services: {
         hardwood: "Madeira",
         lvp: "Vinil de luxo (LVP)",

@@ -147,6 +147,9 @@ export function EstimateForm({ copy: t }: { copy: EstimateCopy }) {
               <a href={contact.phoneHref} className="text-[20px] leading-[31px] font-bold hover:text-forest">
                 {contact.phone}
               </a>
+              <a href={contact.phone2Href} className="text-[20px] leading-[31px] font-bold hover:text-forest">
+                {contact.phone2}
+              </a>
               <a
                 href={contact.whatsappHref}
                 target="_blank"

@@ -54,6 +54,7 @@ const es: Translation = {
       servicesTitle: "Servicios",
       companyTitle: "Empresa",
       contactTitle: "Contacto",
+      callLabel: "Llamadas",
       services: {
         hardwood: "Madera maciza",
         lvp: "Vinilo de lujo (LVP)",

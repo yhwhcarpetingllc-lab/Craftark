@@ -58,6 +58,7 @@ export const common = {
     servicesTitle: "Services",
     companyTitle: "Company",
     contactTitle: "Contact",
+    callLabel: "Call",
     services: {
       hardwood: "Hardwood",
       lvp: "Luxury vinyl plank",

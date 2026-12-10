@@ -54,6 +54,7 @@ const uk: Translation = {
       servicesTitle: "Послуги",
       companyTitle: "Компанія",
       contactTitle: "Контакти",
+      callLabel: "Дзвінки",
       services: {
         hardwood: "Дерев'яна підлога",
         lvp: "Вініловий ламінат (LVP)",

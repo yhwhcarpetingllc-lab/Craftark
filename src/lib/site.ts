@@ -1,7 +1,10 @@
 export const contact = {
   phone: "(478) 998-8641",
   phoneHref: "tel:+14789988641",
-  /** Same number on WhatsApp */
+  /** Second call-only line (not on WhatsApp) */
+  phone2: "(347) 714-0359",
+  phone2Href: "tel:+13477140359",
+  /** WhatsApp is on the main number, (478) 998-8641 */
   whatsappHref: "https://wa.me/14789988641",
   email: "yhwhcarpetingllc@gmail.com",
   /** Mailing address (mailbox, not a storefront). Shown in the footer and in the business schema. */
@@ -12,6 +15,8 @@ export const contact = {
     postalCode: "07201",
     country: "US",
   },
+  /** Opens the mailing address in Google Maps (the app on phones) */
+  mapsHref: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("1077 North Avenue #6081, Elizabeth, NJ 07201")}`,
 };
 
 /** Main menu. Labels come from content/common.ts (nav), in the visitor's language. */

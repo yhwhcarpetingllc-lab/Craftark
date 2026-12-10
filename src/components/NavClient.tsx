@@ -175,6 +175,10 @@ export function NavClient({ labels, roomy }: { labels: NavLabels; roomy: boolean
               <a href={contact.phoneHref} className="flex min-h-11 items-center gap-2">
                 {labels.orCall} <span className="font-semibold whitespace-nowrap text-white">{contact.phone}</span>
               </a>
+              <span aria-hidden>/</span>
+              <a href={contact.phone2Href} className="flex min-h-11 items-center font-semibold whitespace-nowrap text-white">
+                {contact.phone2}
+              </a>
               <span aria-hidden>·</span>
               <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center font-semibold text-sage">
                 WhatsApp
